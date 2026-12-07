@@ -8,7 +8,7 @@
 <style>
   :root{
     --paper:#efe8d8; --paper-line:#d9cfb4; --ink:#262320; --ink-soft:#6b6555;
-    --red:#a23b2e; --green:#3f5e4a; --gold:#a9822f;
+    --red:#a23b2e; --green:#3f5e4a; --gold:#a9822f; --amber2:#b9731d;
   }
   *{box-sizing:border-box;}
   body{
@@ -65,6 +65,178 @@
   .empty-state{color:var(--ink-soft); font-size:14px; padding:30px 0; text-align:center;}
   .row-btn{position:relative; overflow:hidden; display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; text-align:left; background:#fffdf7; border:1px solid var(--paper-line); border-left:4px solid var(--gold); padding:12px 14px; border-radius:3px; cursor:pointer;}
   .row-btn:hover{background:#f7f2e6;}
+  /* ---- sezione Da verificare ---- */
+  #vf{ --ink:#262320; --soft:#6b6555; --line:#d9cfb4; --red:#a23b2e; --green:#3f5e4a; --amber:#b9731d; }
+  #vf *{box-sizing:border-box;}
+  #vf .mono{font-family:'Courier New',monospace;}
+  #vf .passi{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:8px;}
+  #vf .passo{background:#fffdf7; border:1px solid var(--line); border-radius:4px; padding:10px 14px; cursor:pointer;}
+  #vf .passo:hover{background:#fbf3e0;}
+  #vf .passo.sel{border:2px solid var(--amber); padding:9px 13px;}
+  #vf .passo .n{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft);}
+  #vf .passo .t{font-weight:bold; font-size:16px; margin:2px 0;}
+  #vf .passo .v{font-size:13px; color:var(--soft);}
+  #vf .passo.ok{border-bottom:4px solid var(--green);}
+  #vf .passo.no{border-bottom:4px solid var(--red);}
+  #vf .hint{color:var(--soft); font-size:14px; margin:6px 0 14px;}
+  #vf .toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px;}
+  #vf .btn{font-family:'Courier New',monospace; font-size:13px; padding:8px 14px; border:1px solid var(--ink); background:var(--ink); color:#fffdf7; border-radius:3px; cursor:pointer;}
+  #vf .btn.secondary{background:#fffdf7; color:var(--ink);}
+  #vf .btn.small{padding:5px 10px; font-size:12px;}
+  #vf .btn.ok{background:var(--green); border-color:var(--green);}
+  #vf .btn.danger{background:#fffdf7; color:var(--red); border-color:var(--red);}
+  #vf .btn.amber{background:var(--ink); border-color:var(--ink);}
+  #vf .btn:disabled{opacity:.4; cursor:default;}
+  #vf input,#vf textarea,#vf select{width:100%; font:inherit; font-size:15px; padding:8px 10px; border:1px solid var(--line); border-radius:3px; background:#fff;}
+  #vf textarea{min-height:80px;}
+  #vf label{display:block; font-size:11px; text-transform:uppercase; color:var(--soft); letter-spacing:.06em; margin:8px 0 3px;}
+  #vf .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  #vf .panel{background:#fffdf7; border:1px solid var(--line); border-left:4px solid var(--amber); border-radius:4px; padding:16px 18px; margin-bottom:14px;}
+  #vf .panel h2{margin:0 0 8px; font-size:18px;}
+  #vf .voce{background:#fffef9; border:1px solid var(--line); border-radius:4px; padding:12px 16px; margin-bottom:10px; box-shadow:2px 3px 0 rgba(185,115,29,.12);}
+  #vf .head{display:flex; justify-content:space-between; gap:12px; align-items:flex-start;}
+  #vf .head .l{display:flex; gap:12px; align-items:flex-start;}
+  #vf .voce h3{margin:0; font-size:17px;}
+  #vf .meta{font-size:13px; color:var(--soft); margin-top:2px;}
+  #vf .amt{font-size:19px; font-weight:bold; white-space:nowrap;}
+  #vf .chk{width:20px; height:20px; margin-top:3px; accent-color:var(--amber); flex:none;}
+  #vf .tag{display:inline-block; padding:2px 9px; border-radius:11px; font-size:11px; font-family:'Courier New',monospace; font-weight:bold; margin:6px 6px 0 0; background:#e5ddc7;}
+  #vf .t-fatto{background:#dbe7d6; color:#2b4a35;}
+  #vf .t-nr{background:#d9d4c6; color:#3a362c;}
+  #vf .suggerisci{margin-top:8px; font-size:13px; padding:6px 10px; border-left:3px solid #7a7466; background:#f3eee0; color:var(--ink);}
+  #vf .t-str{background:#ead9d4; color:#5c2a21;}
+  #vf .t-nuovo{background:#fff; border:1px solid var(--line);}
+  #vf .t-ok{background:#e8c66c; color:#3a2d0a;}
+  #vf .voce.g-r-verde{background:#f3f9f0; border-left:6px solid var(--green);}
+  #vf .voce.g-r-giallo{background:#fdf8e3; border-left:6px solid #d9a21b;}
+  #vf .voce.g-r-rosso{background:#fcf1ee; border-left:6px solid var(--red);}
+  #vf .g-r-verde .box-risp{background:#e0eedb;}
+  #vf .g-r-rosso .box-risp{background:#f6dad4;}
+  #vf .t-verde{background:var(--green); color:#fff;}
+  #vf .t-giallo{background:#e8c66c; color:#3a2d0a;}
+  #vf .t-rosso{background:var(--red); color:#fff;}
+  #vf .due{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start;}
+  #vf .colonna h2{margin:0 0 2px; font-size:17px;}
+  #vf .colonna .cnt{background:var(--ink); color:#fff; border-radius:10px; padding:1px 9px; font-size:13px; font-family:'Courier New',monospace; vertical-align:middle;}
+  #vf .c-ur{background:#fdf6e8; border:2px solid var(--amber); border-radius:8px; padding:12px;}
+  #vf .c-nu{padding:12px 0;}
+  @media(max-width:900px){#vf .due{grid-template-columns:1fr;}
+  #vf .c-ur{order:-1;}}
+  #vf .legenda{font-size:13px; color:var(--soft); margin:0 0 12px; display:flex; gap:16px; flex-wrap:wrap;}
+  #vf .voce.g-nuovo{background:#f1efe9; border-left:6px solid #a9a496;}
+  #vf .voce.g-nr{background:#fcf1ee; border-left:6px solid var(--red);}
+  #vf .ricrow{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; font-size:14px;}
+  #vf .ricrow input{width:auto;}
+  #vf .ricrow .rapidi{margin:0;}
+  #vf .box-risp{margin-top:10px; padding:9px 12px; background:#f7ebb8; border-radius:3px; font-size:14px;}
+  #vf .box-nr{margin-top:10px; padding:9px 12px; background:#f6dad4; border-radius:3px; font-size:14px;}
+  #vf .chips{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px;}
+  #vf .chip{font:inherit; font-size:13px; padding:5px 12px; border:1px solid var(--line); border-radius:14px; background:#fffdf7; cursor:pointer;}
+  #vf .chip.on{background:var(--ink); color:#fffdf7; border-color:var(--ink);}
+  #vf .t-amber{background:#e8c66c; color:#3a2d0a;}
+  #vf .t-late{background:var(--red); color:#fff;}
+  #vf .ult{margin-top:8px; font-size:13px; padding:6px 10px; background:#faf4e4; border-radius:3px;}
+  #vf .storia div{padding:3px 0; border-top:1px dotted var(--line);}
+  #vf .storia div:first-child{border-top:none;}
+  #vf .head{cursor:pointer;}
+  #vf .chev{color:var(--amber); font-size:13px; display:inline-block; width:12px;}
+  #vf .voce.aperta{border-color:var(--amber);}
+  #vf .tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px;}
+  #vf .tl{background:#faf4e4; border-radius:3px; padding:8px 10px;}
+  #vf .tl .l{font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft);}
+  #vf .tl .v{font-size:15px; font-weight:bold; margin-top:2px;}
+  #vf .tl .s{font-size:12px; color:var(--soft); margin-top:1px;}
+  #vf .note-riga{font-size:13px; margin-top:8px; color:var(--ink);}
+  @media(max-width:720px){#vf .tiles{grid-template-columns:1fr 1fr;}}
+  #vf .azioni{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;}
+  #vf .link{background:none; border:none; font:inherit; font-size:13px; color:var(--soft); text-decoration:underline; cursor:pointer; padding:0;}
+  #vf .inline{position:relative;}
+  #vf .xchiudi{position:absolute; top:6px; right:8px; width:30px; height:30px; border:none; background:none; font-size:24px; line-height:1; color:var(--soft); cursor:pointer; border-radius:50%;}
+  #vf .xchiudi:hover{background:#efe3c4; color:var(--ink);}
+  #vf .inline{margin-top:12px; padding:12px; background:#faf4e4; border:1px dashed var(--amber); border-radius:3px;}
+  #vf .decisioni{margin-top:14px; padding-top:12px; border-top:2px dashed var(--line); display:flex; flex-direction:column; gap:10px;}
+  #vf .dec-tit{font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--soft);}
+  #vf .scelta.grande{background:#eef6ea; border:2px solid var(--green); border-top-width:2px; padding:14px;}
+  #vf .scelta.grande:hover{background:#e2f0dc;}
+  #vf .scelta.grande b{font-size:17px; color:#24472e;}
+  #vf .avviso-ok{margin:12px 0 4px; padding:10px 12px; background:#eef6ea; border-left:4px solid var(--green); font-size:14px;}
+  #vf .scelte{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
+  #vf .scelta{font:inherit; text-align:left; background:#fffdf7; border:1px solid var(--line); border-radius:3px; padding:12px; cursor:pointer; display:flex; flex-direction:column; gap:3px; border-top:4px solid var(--line);}
+  #vf .scelta:hover{background:#fbf3e0;}
+  #vf .scelta b{font-size:15px;}
+  #vf .scelta span{font-size:12px; color:var(--soft);}
+  #vf .motivi{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:4px;}
+  #vf .motivi .radio{display:flex; gap:8px; align-items:center; text-transform:none; letter-spacing:0; font-size:14px; color:var(--ink); margin:0; padding:7px 10px; background:#fffdf7; border:1px solid var(--line); border-radius:3px; cursor:pointer;}
+  #vf .motivi input{width:auto;}
+  @media(max-width:720px){#vf .motivi{grid-template-columns:1fr;}}
+  #vf .chk-r{display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:15px; color:var(--ink); margin:12px 0 0; cursor:pointer;}
+  #vf .chk-r input{width:auto;}
+  #vf .dup-warn{margin-top:12px; padding:12px; background:#fdecc8; border:1px solid #d9a21b; border-radius:3px;}
+  #vf .dup-row{padding:6px 0; border-top:1px dotted #d9a21b; font-size:14px;}
+  #vf .dup-row:first-of-type{border-top:none;}
+  #vf .flash{animation:fl 2s ease-out;}
+  @keyframes fl{0%,40%{box-shadow:0 0 0 4px #d9a21b;}100%{box-shadow:none;}}
+  #vf .gruppo{border:2px solid #b9ad8a; border-radius:8px; padding:8px 8px 2px; margin-bottom:14px; background:rgba(255,253,247,.5);}
+  #vf .gruppo .voce{margin-bottom:8px;}
+  #vf .gr-tit{font-size:13px; font-weight:bold; padding:0 4px 6px;}
+  #vf .sugg{margin:0 0 14px; padding:12px; background:#eef3e6; border:1px solid #8aa66b; border-radius:4px;}
+  #vf .dup-sosp{margin:4px 0 4px 18px; padding:0; font-size:13px;}
+  #vf .scelta.s-ok{border-top-color:var(--green);}
+  #vf .scelta.s-no{border-top-color:var(--red);}
+  #vf .scelta.s-dub{border-top-color:var(--amber);}
+  #vf .scelta.s-nr{border-top-color:#7a7466;}
+  #vf .scelto{margin:10px 0 2px; font-size:14px; padding:6px 10px; background:#fffdf7; border-radius:3px;}
+  #vf .esiti{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px;}
+  #vf .esito{background:#fffdf7; border:1px solid var(--line); border-radius:3px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; justify-content:space-between;}
+  #vf .esito.e-ok{border-top:4px solid var(--green);}
+  #vf .esito.e-no{border-top:4px solid var(--red);}
+  #vf .esito.e-dub{border-top:4px solid var(--amber);}
+  #vf .rapidi{margin-top:4px; font-size:12px; color:var(--soft);}
+  #vf .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:74px; background:var(--ink); color:#fffdf7; padding:10px 14px; border-radius:4px; display:flex; gap:14px; align-items:center; font-size:14px; box-shadow:0 4px 14px rgba(0,0,0,.25); z-index:5;}
+  #vf .toast .link{color:#f1c97a;}
+  #vf .toast .x2{background:none; border:none; color:#fffdf7; font-size:18px; cursor:pointer;}
+  #vf .err{color:var(--red); font-size:13px; margin-top:6px;}
+  #vf .vuoto{padding:22px; text-align:center; color:var(--soft); border:1px dashed var(--line); border-radius:4px;}
+  #vf .barra{position:fixed; left:0; right:0; bottom:0; background:#fffdf7; border-top:2px solid var(--amber); padding:10px 20px; display:flex; justify-content:center; gap:10px;}
+  @media(max-width:720px){#vf .passi{grid-template-columns:1fr 1fr;}
+  #vf .scelte{grid-template-columns:1fr;}
+  #vf .esiti,#vf .row2,#vf .scelte{grid-template-columns:1fr;}}
+  #vf{ --soft:#6b6555; --line:#d9cfb4; --amber:#b9731d; }
+  #vf .passi{grid-template-columns:repeat(3,1fr);}
+  #vf .dup-row{display:block; margin:0;} #vf .dup-warn{margin:12px 0 0; font-size:inherit;}
+  body.tema-verifiche{ background-color:#f1e4c8; background-image:repeating-linear-gradient(0deg, rgba(185,115,29,.07) 0 1px, transparent 1px 28px); }
+  body.tema-verifiche .sezione-tab.attiva{background:var(--amber2); border-color:var(--amber2); color:#fffdf7;}
+  body.tema-verifiche .topbar{border-bottom:2px double var(--amber2);}
+  body.tema-verifiche .brand h1::after{content:' \2014  Da verificare'; color:var(--amber2); font-size:20px;}
+  .sezione-tab .ver-count{background:var(--red); color:#fff; border-radius:10px; padding:1px 8px; font-size:12px; font-family:'Courier New',monospace;}
+
+  body.tema-assegni{ background-color:#e6ebde; background-image:repeating-linear-gradient(45deg, rgba(63,94,74,.07) 0 1px, transparent 1px 6px), repeating-linear-gradient(-45deg, rgba(63,94,74,.07) 0 1px, transparent 1px 6px); }
+  body.tema-assegni .sezione-tab.attiva{background:var(--green); border-color:var(--green);}
+  body.tema-assegni .topbar{border-bottom:2px double var(--green);}
+  body.tema-assegni .brand h1::after{content:' \2014 Assegni'; color:var(--green); font-size:20px;}
+  body.tema-assegni .panel.ass-lista, body.tema-assegni .panel.ass-versati{background:transparent; border:none; padding:0;}
+  body.tema-assegni .ass-form{background:#fffef9; border:1px solid #b9c7b0;}
+  body.tema-assegni .ass-row{background:#fffef9; border:1px solid #b9c7b0; border-radius:4px; padding:12px 16px 12px 0; margin-bottom:12px; box-shadow:2px 3px 0 rgba(63,94,74,.12); position:relative;}
+  body.tema-assegni .ass-row{grid-template-columns:200px 1fr 120px auto;}
+  @media (max-width:720px){ body.tema-assegni .ass-row{grid-template-columns:1fr auto; padding-left:12px;} body.tema-assegni .ass-date{border-right:none; border-bottom:2px dashed #b9c7b0; padding:0 0 8px;} }
+  body.tema-assegni .ass-date{align-self:stretch; padding:2px 14px 2px 16px; border-right:2px dashed #b9c7b0; display:flex; flex-direction:column; justify-content:center;}
+  body.tema-assegni .ass-amt{border-bottom:1px solid var(--ink); padding:0 6px 2px; font-size:18px;}
+  .sezioni{display:flex; gap:10px; margin-bottom:18px;}
+  .sezione-tab{flex:1; padding:14px 18px; border:2px solid var(--ink); border-radius:4px; background:#fffdf7; font:inherit; font-size:17px; font-weight:bold; cursor:pointer; color:var(--ink); display:flex; align-items:center; justify-content:center; gap:10px;}
+  .sezione-tab:hover{background:#f7f2e6;}
+  .sezione-tab.attiva{background:var(--ink); color:#fffdf7;}
+  .sezione-tab .ass-count{font-size:13px;}
+  .dash-box.cliccabile{cursor:pointer;}
+  .dash-box .meta-line{display:block;}
+  .dash-box.cliccabile:hover{background:#f7f2e6;}
+  .ass-count{display:inline-block; min-width:16px; padding:0 5px; border-radius:9px; background:var(--red); color:#fff; font-size:11px; text-align:center;}
+  .ass-row{display:grid; grid-template-columns:150px 1fr 110px auto; gap:12px; align-items:center; padding:10px 0; border-top:1px dotted var(--paper-line);}
+  .ass-day{font-weight:bold; margin-bottom:3px;}
+  .ass-amt{text-align:right; font-weight:bold;}
+  .ass-actions{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+  @media (max-width:720px){ .ass-row{grid-template-columns:1fr auto;} .ass-date{grid-column:1/-1;} .ass-actions{grid-column:1/-1; justify-content:flex-start;} }
+  .promessa-box{background:#f6f1e1; border:1px dashed var(--gold); border-radius:3px; padding:8px 10px; margin-bottom:10px;}
+  .link-mini{cursor:pointer; text-decoration:underline; color:var(--ink-soft);}
   .dup-warn{background:#fdf1d8; border:1px solid #d9b45a; border-left:4px solid #c98a1b; border-radius:3px; padding:10px 12px; margin:10px 0; font-size:13px;}
   .dup-row{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:6px 0; border-top:1px dotted #d9b45a; margin-top:6px;}
   .row-btn:focus-visible{outline:2px solid var(--gold); outline-offset:1px;}
@@ -153,7 +325,7 @@
   var LOGO_B64 = 'data:image/png;base64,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';
 
   var uid = function(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); };
-  var todayISO = function(){ return new Date().toISOString().slice(0,10); };
+  var todayISO = function(){ var d=new Date(); var m=d.getMonth()+1, g=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(g<10?'0':'')+g; };
   var fmtEUR = function(n){ return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n||0); };
   var fmtDate = function(iso){ if(!iso) return ''; var p=iso.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; };
   var escapeHtml = function(s){ return (s||'').toString().replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
@@ -163,7 +335,7 @@
   var settings = { dilazioneMidGiorni:5, dilazioneLateGiorni:10, finanziamentoMidGiorni:30, finanziamentoLateGiorni:40 };
   var TIPI_SOLLECITO = { telefonata:'Telefonata', messaggio:'Messaggio/SMS', whatsapp:'WhatsApp', email:'Email', persona:'Di persona' };
   var ESITI_SOLLECITO = { risposto:'Ha risposto', non_risposto:'Non ha risposto', richiamera:'Richiamer\u00e0 lui/lei', promesso:'Promesso pagamento' };
-  var METODI = { contanti:'Contanti', carta:'Carta', bonifico:'Bonifico', altro:'Altro' };
+  var METODI = { contanti:'Contanti', carta:'Carta', bonifico:'Bonifico', assegno:'Assegno', altro:'Altro' };
 
   var state = {
     view: 'login',
@@ -181,7 +353,7 @@
     editClienteOpen: false,
     search: '', filter: 'tutti', sortBy: 'apertura_asc', sortMenuOpen: false,
     viewMode: 'per-tipo', viewMenuOpen: false,
-    overduePanelOpen: false, bonificoPanelOpen: false, expandedClienteId: null, dupMatches: null, dupConfirmed: false, authError: ''
+    overduePanelOpen: false, bonificoPanelOpen: false, expandedClienteId: null, assegni: [], assegnoForm: null, assegniShowVersati: false, assegniVisibili: true, promessaOpenId: null, promessaDraft: {data:'', tutti:false}, dupMatches: null, dupConfirmed: false, authError: ''
   };
 
   function normNome(x){ return (x||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
@@ -204,7 +376,7 @@
 
   // ---------- registro movimenti ----------
   function clienteDi(x){ if(!x) return null; if(typeof x==='object') return x; return state.clienti.find(function(c){return c.id===x;})||null; }
-  function rawSospeso(s){ return { id:s.id, cliente_id:s.clienteId, descrizione:s.descrizione, nota:s.nota, tipo:s.tipo, data_apertura:s.dataApertura, scadenza:s.scadenza, importo_iniziale:s.importoIniziale, bonifico:s.bonifico, cadenza_giorni:s.cadenza||null, creato_da:s.creatoDa,
+  function rawSospeso(s){ return { id:s.id, cliente_id:s.clienteId, descrizione:s.descrizione, nota:s.nota, tipo:s.tipo, data_apertura:s.dataApertura, scadenza:s.scadenza, importo_iniziale:s.importoIniziale, bonifico:s.bonifico, cadenza_giorni:s.cadenza||null, promessa_data:s.promessa||null, creato_da:s.creatoDa,
     pagamenti:(s.pagamenti||[]).map(function(p){return {id:p.id, importo:p.importo, data:p.data, metodo:p.metodo};}) }; }
   function rawCliente(c){ return { id:c.id, nome:c.nome, cognome:c.cognome, telefono:c.telefono, paese:c.paese, indirizzo:c.indirizzo, fatturazione:c.fatturazione, note:c.note, creato_da:c.creatoDa, created_at:c.createdAt }; }
   async function logMov(tipo, cliente, descrizione, importo, dati){
@@ -216,8 +388,45 @@
 
   // ---------- mappatura righe database <-> oggetti app ----------
   function mapCliente(r){ return { id:r.id, nome:r.nome||'', cognome:r.cognome||'', telefono:r.telefono||'', paese:r.paese||'', indirizzo:r.indirizzo||'', fatturazione:r.fatturazione||'', note:r.note||'', creatoDa:r.creato_da||'', createdAt:r.created_at }; }
+  function assegniAccessibili(){ return isAdmin() || state.assegniVisibili; }
+  async function cambiaVisibilitaAssegni(){
+    var nuovo=!state.assegniVisibili;
+    var r=await sb.from('impostazioni').update({assegni_visibili:nuovo}).eq('id',1);
+    if(r.error){ alert('Non sono riuscito a salvare: '+r.error.message+'\n\nHai eseguito lo SQL per la colonna "assegni_visibili"?'); return false; }
+    state.assegniVisibili=nuovo; logMov('sospeso_modificato',null,'Assegni '+(nuovo?'resi visibili agli altri utenti':'nascosti agli altri utenti'),null,null); return true;
+  }
+  function pannelloVisibilitaAssegni(){
+    var v=state.assegniVisibili;
+    return '<div class="panel" style="margin-bottom:14px;"><div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;"><div><strong>\ud83d\udc41 Assegni visibili agli altri utenti: '+(v?'S\u00ec':'No')+'</strong><div class="meta-line">'+(v?'Gli altri possono vedere, aggiungere, modificare ed eliminare gli assegni.':'Solo tu (admin) vedi questa sezione.')+'</div></div><button class="btn secondary" id="btnVisAssegni">'+(v?'Nascondi agli altri':'Mostra agli altri')+'</button></div></div>';
+  }
+  function wireVisibilitaAssegni(rerender){ var b=document.getElementById('btnVisAssegni'); if(b) b.onclick=async function(){ if(await cambiaVisibilitaAssegni()) rerender(); }; }
+  function sezioniHtml(att){
+    var n=assegniUrgenti().length, nv=Verifiche.urgenti();
+    return '<div class="sezioni"><button class="sezione-tab '+(att==='clienti'?'attiva':'')+'" id="tabSospesi">\ud83d\udcd2 Sospesi</button>'+
+      (assegniAccessibili()?'<button class="sezione-tab '+(att==='assegni'?'attiva':'')+'" id="tabAssegni">\ud83e\uddfe Assegni'+(n?' <span class="ass-count">'+n+'</span>':'')+(isAdmin()&&!state.assegniVisibili?' <span class="meta-line">\ud83d\udd12 solo admin</span>':'')+'</button>':'')+
+      '<button class="sezione-tab '+(att==='verifiche'?'attiva':'')+'" id="tabVerifiche">\ud83d\udd0e Da verificare'+(nv?' <span class="ver-count">'+nv+'</span>':'')+'</button></div>';
+  }
+  function wireSezioni(){
+    var a=document.getElementById('tabAssegni'), c=document.getElementById('tabSospesi'), v=document.getElementById('tabVerifiche');
+    if(a) a.onclick=function(){ state.view='assegni'; render(); };
+    if(c) c.onclick=function(){ state.view='clienti'; state.assegnoForm=null; render(); };
+    if(v) v.onclick=function(){ state.view='verifiche'; state.assegnoForm=null; render(); };
+  }
+  function mapAssegno(r){ return { id:r.id, clienteId:r.cliente_id||null, nome:r.cliente_nome||'', importo:Number(r.importo)||0, data:r.data_versamento, numero:r.numero||'', banca:r.banca||'', sospesoId:r.sospeso_id||null, stato:r.stato||'da_versare', dataVersato:r.data_versato||null, nota:r.nota||'', creatoDa:r.creato_da||'' }; }
+  function rawAssegno(a){ return { id:a.id, cliente_id:a.clienteId, cliente_nome:a.nome, importo:a.importo, data_versamento:a.data, numero:a.numero, banca:a.banca, sospeso_id:a.sospesoId, stato:a.stato, data_versato:a.dataVersato, nota:a.nota, creato_da:a.creatoDa }; }
+  function nomeAssegno(a){ var c=a.clienteId?state.clienti.find(function(x){return x.id===a.clienteId;}):null; return c?nomeCompleto(c):(a.nome||'(senza nome)'); }
+  function statoAssegno(a){
+    if(a.stato!=='da_versare') return null;
+    if(!a.data) return {livello:'ok', testo:'\u2705 versabile subito', g:0, subito:true};
+    var g=giorniDa(a.data);
+    if(g>0) return {livello:'late', testo:'da versare da '+g+' gg', g:g};
+    if(g===0) return {livello:'late', testo:'da versare oggi', g:g};
+    if(g>=-3) return {livello:'mid', testo:'da versare tra '+(-g)+' gg', g:g};
+    return {livello:'ok', testo:'tra '+(-g)+' gg', g:g};
+  }
+  function assegniUrgenti(){ return state.assegni.filter(function(a){ return a.stato==='da_versare' && (!a.data || giorniDa(a.data)>=-3); }); }
   function mapPagamento(r){ return { id:r.id, importo:Number(r.importo), data:r.data, metodo:r.metodo||'' }; }
-  function mapSospeso(r){ return { id:r.id, clienteId:r.cliente_id, descrizione:r.descrizione||'', nota:r.nota||'', tipo:r.tipo||'dilazione', dataApertura:r.data_apertura, scadenza:r.scadenza, importoIniziale:Number(r.importo_iniziale), bonifico:!!r.bonifico, cadenza:r.cadenza_giorni||null, creatoDa:r.creato_da||'', pagamenti:(r.pagamenti||[]).map(mapPagamento) }; }
+  function mapSospeso(r){ return { id:r.id, clienteId:r.cliente_id, descrizione:r.descrizione||'', nota:r.nota||'', tipo:r.tipo||'dilazione', dataApertura:r.data_apertura, scadenza:r.scadenza, importoIniziale:Number(r.importo_iniziale), bonifico:!!r.bonifico, cadenza:r.cadenza_giorni||null, promessa:r.promessa_data||null, creatoDa:r.creato_da||'', pagamenti:(r.pagamenti||[]).map(mapPagamento) }; }
   function mapSollecito(r){ return { id:r.id, clienteId:r.cliente_id, data:r.data, tipo:r.tipo, esito:r.esito, nota:r.nota||'' }; }
 
   // ---------- persistenza (Supabase) ----------
@@ -236,7 +445,12 @@
     state.sospesi = (s.data||[]).map(mapSospeso);
     var so = await sb.from('solleciti').select('*').order('data',{ascending:false});
     state.solleciti = (so.data||[]).map(mapSollecito);
+    var ag = await sb.from('assegni').select('*').order('data_versamento',{ascending:true});
+    state.assegni = (ag.data||[]).map(mapAssegno);
+    var vr = await sb.from('verifiche').select('*').order('created_at',{ascending:false});
+    Verifiche.carica(vr.error?[]:vr.data, vr.error?vr.error.message:'');
     var imp = await sb.from('impostazioni').select('*').eq('id',1).maybeSingle();
+    state.assegniVisibili = !(imp.data && imp.data.assegni_visibili===false);
     if(imp.data){
       settings = {
         dilazioneMidGiorni: imp.data.dilazione_mid_giorni,
@@ -265,13 +479,27 @@
   function saldoCliente(clienteId){ return state.sospesi.filter(function(s){return s.clienteId===clienteId;}).reduce(function(a,s){return a+saldoSospeso(s);},0); }
   function ultimoPagamentoSospeso(s){ if(!s.pagamenti||!s.pagamenti.length) return null; return s.pagamenti.reduce(function(max,p){return (!max||p.data>max)?p.data:max;},null); }
   function aggiungiGiorni(iso,n){ var p=iso.split('-'); var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2])+n); var m=d.getMonth()+1, g=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(g<10?'0':'')+g; }
-  function prossimaRata(s){ if(s.tipo!=='finanziamento'||!s.cadenza) return null; return aggiungiGiorni(ultimoPagamentoSospeso(s)||s.dataApertura, s.cadenza); }
+  function prossimaRata(s){ if(s.tipo!=='finanziamento'||!s.cadenza||s.scadenza) return null; return aggiungiGiorni(ultimoPagamentoSospeso(s)||s.dataApertura, s.cadenza); }
   function rankLivello(l){ return l==='late'?2:(l==='mid'?1:0); }
   function statoSospeso(s){
     var saldo = saldoSospeso(s);
     if(saldo<=0) return null;
+    if(s.promessa){
+      var gp = giorniDa(s.promessa), lvp, txp;
+      if(gp>0){ lvp='late'; txp='data concordata scaduta da '+gp+' gg'; }
+      else if(gp===0){ lvp='mid'; txp='concordato per oggi'; }
+      else { lvp='ok'; txp='concordato entro '+fmtDate(s.promessa)+' (tra '+(-gp)+' gg)'; }
+      return { giorni:gp, livello:lvp, testo:txp };
+    }
     if(s.tipo==='finanziamento'){
       var ultimo = ultimoPagamentoSospeso(s);
+      if(s.scadenza){
+        var gs = giorniDa(s.scadenza), lvs, txs;
+        if(gs>0){ lvs='late'; txs='scaduto da '+gs+' gg (scadenza '+fmtDate(s.scadenza)+')'; }
+        else if(gs>=-2){ lvs='mid'; txs = gs===0?'scade oggi':'scade tra '+(-gs)+' gg'; }
+        else { lvs='ok'; txs='scade tra '+(-gs)+' gg ('+fmtDate(s.scadenza)+')'; }
+        return { giorni:gs, livello:lvs, testo:txs };
+      }
       var prossima = prossimaRata(s);
       if(prossima){
         var gr = giorniDa(prossima), lv, tx;
@@ -388,11 +616,16 @@
   }
 
   function render(){
+    if(state.view==='assegni' && !assegniAccessibili()) state.view='clienti';
+    document.body.classList.toggle('tema-assegni', state.view==='assegni');
+    document.body.classList.toggle('tema-verifiche', state.view==='verifiche');
     if(state.view==='login') return renderLogin();
     if(state.view==='clienti') return renderClienti();
     if(state.view==='cliente') return renderClienteDetail();
     if(state.view==='impostazioni') return renderImpostazioni();
     if(state.view==='movimenti') return renderMovimenti();
+    if(state.view==='assegni') return renderAssegni();
+    if(state.view==='verifiche') return Verifiche.render();
   }
 
   function renderLogin(){
@@ -468,7 +701,7 @@
     var miei = state.sospesi.filter(function(s){return s.clienteId===c.id;});
     var aperti = miei.filter(function(s){return saldoSospeso(s)>0;});
     var righeAperti = aperti.length ? aperti.map(function(s){
-      var extra = prossimaRata(s) ? 'prossima rata entro '+fmtDate(prossimaRata(s)) : (s.scadenza ? 'scadenza '+fmtDate(s.scadenza) : '');
+      var extra = s.promessa ? 'data concordata '+fmtDate(s.promessa) : (prossimaRata(s) ? 'prossima rata entro '+fmtDate(prossimaRata(s)) : (s.scadenza ? 'scadenza '+fmtDate(s.scadenza) : ''));
       return '<div class="riep-sosp">'+
         '<div><span class="riep-tipo">'+(s.tipo==='finanziamento'?'F':'D')+'</span> <strong>'+escapeHtml(s.descrizione||'Sospeso')+'</strong>'+(s.bonifico?' \ud83c\udfe6':'')+'</div>'+
         '<div class="riep-sub">residuo <strong class="mono">'+fmtEUR(saldoSospeso(s))+'</strong> su '+fmtEUR(s.importoIniziale)+(extra?' \u00b7 '+extra:'')+'</div>'+
@@ -549,11 +782,13 @@
     var apertiInfo = state.clienti.map(function(c){return {c:c, saldo:saldoCliente(c.id)};}).filter(function(x){return x.saldo>0;});
     var inRitardo = apertiInfo.map(function(x){return {c:x.c, saldo:x.saldo, stato:statoClienteAggregato(x.c.id)};}).filter(function(x){return x.stato && x.stato.livello==='late';}).sort(function(a,b){return b.stato.giorni-a.stato.giorni;});
 
-    root.innerHTML = topbarHtml()+
+    var asU=assegniUrgenti(), asDv=state.assegni.filter(function(a){return a.stato==='da_versare';});
+    root.innerHTML = topbarHtml()+sezioniHtml('clienti')+
       '<div class="dash-grid">'+
         '<div class="dash-box warn"><span class="label">Totale sospeso</span><span class="mono value">'+fmtEUR(totale)+'</span></div>'+
         '<div class="dash-box"><span class="label">Clienti con saldo aperto</span><span class="mono value">'+apertiInfo.length+'</span></div>'+
         '<div class="dash-box '+(inRitardo.length?'warn':'ok')+'"><span class="label">In ritardo</span><span class="mono value">'+inRitardo.length+'</span></div>'+
+        (assegniAccessibili()?'<div class="dash-box cliccabile '+(asU.length?'warn':'')+'" id="assBanner"><span class="label">\ud83e\uddfe Assegni da versare</span><span class="mono value">'+asDv.length+'</span><span class="meta-line">'+(asU.length?asU.length+' in scadenza \u00b7 ':'')+fmtEUR(asDv.reduce(function(x,a){return x+a.importo;},0))+'</span></div>':'')+
       '</div>'+
       (false && inRitardo.length ?
         '<div class="overdue-panel"><div class="overdue-panel-head" id="overdueToggle"><h3>Clienti in ritardo ('+inRitardo.length+')</h3><span>'+(state.overduePanelOpen?'\u25b4':'\u25be')+'</span></div>'+
@@ -589,6 +824,8 @@
     document.querySelectorAll('[data-filter]').forEach(function(b){ b.onclick=function(){ state.filter=b.getAttribute('data-filter'); renderClienti(); }; });
     document.getElementById('btnNuovoCliente').onclick = function(){ state.formClienteOpen=true; renderFormCliente(); };
     wireTopbarSettings();
+    wireSezioni();
+    var ab = document.getElementById('assBanner'); if(ab) ab.onclick=function(){ state.view='assegni'; render(); };
     document.getElementById('sortToggle').onclick = function(e){ e.stopPropagation(); state.sortMenuOpen=!state.sortMenuOpen; state.viewMenuOpen=false; renderClienti(); };
     document.querySelectorAll('[data-sort]').forEach(function(b){ b.onclick=function(e){ e.stopPropagation(); state.sortBy=b.getAttribute('data-sort'); state.sortMenuOpen=false; renderClienti(); }; });
     document.getElementById('viewToggle').onclick = function(e){ e.stopPropagation(); state.viewMenuOpen=!state.viewMenuOpen; state.sortMenuOpen=false; renderClienti(); };
@@ -633,6 +870,8 @@
         var ins = await sb.from('pagamenti').insert({ sospeso_id:sid, importo:importo, data:todayISO(), metodo:'bonifico' }).select().single();
         if(ins.error) return;
         s.pagamenti.push(mapPagamento(ins.data));
+        if(s.promessa){ await sb.from('sospesi').update({promessa_data:null}).eq('id',sid); s.promessa=null; }
+        if(s.tipo==='finanziamento' && s.scadenza){ await sb.from('sospesi').update({scadenza:null}).eq('id',sid); s.scadenza=null; }
         logMov('pagamento', s.clienteId, 'Bonifico confermato su: '+(s.descrizione||'sospeso'), importo, null);
         renderBonificoPanel();
         renderClienti();
@@ -989,13 +1228,14 @@
     return '<div class="sospeso-card '+(s.tipo==='finanziamento'?'tipo-finanziamento':'')+'">'+
       '<div class="sospeso-head"><div><strong>'+escapeHtml(s.descrizione||'Sospeso')+(s.bonifico?' <span class="bonifico-tag" title="In attesa di bonifico bancario">\ud83c\udfe6</span>':'')+'</strong>'+
       '<div class="meta-line">aperto il '+fmtDate(s.dataApertura)+(s.scadenza?' &middot; scadenza '+fmtDate(s.scadenza):'')+'</div>'+
-      (prossimaRata(s)&&saldoSospeso(s)>0?'<div class="meta-line">\ud83d\udd01 Rata ogni '+s.cadenza+' gg &middot; prossima entro '+fmtDate(prossimaRata(s))+'</div>':'')+
+      (prossimaRata(s)&&!s.promessa&&saldoSospeso(s)>0?'<div class="meta-line">\ud83d\udd01 Rata ogni '+s.cadenza+' gg &middot; prossima entro '+fmtDate(prossimaRata(s))+'</div>':'')+
       (s.nota?'<div class="meta-line">\ud83d\udcdd '+escapeHtml(s.nota)+'</div>':'')+
       (s.creatoDa?'<div class="meta-line">Registrato da: '+escapeHtml(s.creatoDa)+'</div>':'')+
       '</div><div style="display:flex; align-items:center; gap:8px;"><button class="btn secondary small" data-edit-sospeso="'+s.id+'">Modifica</button>'+
       '<button class="btn danger small" data-del-sospeso="'+s.id+'">Elimina</button>'+
       '<span class="stamp '+(saldato?'text-green':'text-red')+'">'+(saldato?'SALDATO':'APERTO')+'</span></div></div>'+
       (statoS?'<div class="due-badge '+badgeCls+'" style="display:inline-block; margin-bottom:8px;">'+statoS.testo+'</div>':'')+
+      (!saldato ? renderPromessa(s) : '')+
       '<div class="saldo-row"><span>Saldo</span><span class="mono val '+(saldato?'text-green':'text-red')+'">'+fmtEUR(saldo)+' / '+fmtEUR(s.importoIniziale)+'</span></div>'+
       '<div class="progress-bar-outer"><div class="progress-bar-inner" style="width:'+percentuale+'%;"></div></div>'+
       '<div class="sospeso-stats"><span>Pagato: <b>'+percentuale+'%</b></span><span>Aperto da: <b>'+giorniAperto+' gg</b></span><span>Pagamenti: <b>'+numPagamenti+'</b></span></div>'+
@@ -1009,6 +1249,24 @@
     '</div>';
   }
 
+  function renderPromessa(s){
+    var aperti = state.sospesi.filter(function(x){return x.clienteId===s.clienteId && saldoSospeso(x)>0;});
+    if(state.promessaOpenId===s.id){
+      var d=state.promessaDraft;
+      return '<div class="promessa-box"><div class="meta-line">\ud83e\udd1d Il cliente ha concordato una nuova data di pagamento:</div>'+
+        '<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px;">'+
+        '<input type="date" id="prData-'+s.id+'" value="'+(d.data||'')+'" style="max-width:170px;">'+
+        '<button class="btn small" data-pr-salva="'+s.id+'">Salva data</button>'+
+        '<button class="btn secondary small" data-pr-annulla="'+s.id+'">Annulla</button></div>'+
+        (aperti.length>1?'<div class="field-check" style="margin-top:6px;"><input type="checkbox" id="prTutti-'+s.id+'" '+(d.tutti?'checked':'')+'><label for="prTutti-'+s.id+'">Vale per tutti i sospesi aperti di questo cliente ('+aperti.length+')</label></div>':'')+
+        (state.authError?'<div class="error-msg">'+state.authError+'</div>':'')+
+        '</div>';
+    }
+    if(s.promessa){
+      return '<div class="meta-line" style="margin-bottom:8px;">\ud83e\udd1d Data concordata: <strong>'+fmtDate(s.promessa)+'</strong> <span class="link-mini" data-pr-apri="'+s.id+'">cambia</span> \u00b7 <span class="link-mini" data-pr-rimuovi="'+s.id+'">rimuovi</span></div>';
+    }
+    return '<div style="margin-bottom:8px;"><button class="btn secondary small" data-pr-apri="'+s.id+'">\ud83e\udd1d Concorda una nuova data</button></div>';
+  }
   function renderListaSospesi(){
     var el = document.getElementById('listaSospesi'); if(!el) return;
     var lista = state.sospesi.filter(function(s){return s.clienteId===state.selectedClienteId;});
@@ -1096,6 +1354,44 @@
         if(cliente) renderClienteDetail();
       };
     }
+    document.querySelectorAll('[data-pr-apri]').forEach(function(b){
+      b.onclick=function(){
+        var sid=b.getAttribute('data-pr-apri'); var s=state.sospesi.find(function(x){return x.id===sid;});
+        state.promessaOpenId=sid; state.promessaDraft={data:s.promessa||'', tutti:false}; state.authError='';
+        renderListaSospesi();
+      };
+    });
+    document.querySelectorAll('[data-pr-annulla]').forEach(function(b){ b.onclick=function(){ state.promessaOpenId=null; state.authError=''; renderListaSospesi(); }; });
+    document.querySelectorAll('[data-pr-rimuovi]').forEach(function(b){
+      b.onclick=async function(){
+        var sid=b.getAttribute('data-pr-rimuovi'); var s=state.sospesi.find(function(x){return x.id===sid;});
+        if(!confirm('Rimuovere la data concordata? Il sospeso tornera alla scadenza normale.')) return;
+        var r=await sb.from('sospesi').update({promessa_data:null}).eq('id',sid); if(r.error) return;
+        logMov('data_concordata_rimossa', s.clienteId, 'Data concordata rimossa su: '+(s.descrizione||'sospeso')+' (era '+fmtDate(s.promessa)+')', null, null);
+        s.promessa=null; renderListaSospesi();
+        var cl=state.clienti.find(function(c){return c.id===state.selectedClienteId;}); if(cl) renderClienteDetail();
+      };
+    });
+    document.querySelectorAll('[data-pr-salva]').forEach(function(b){
+      b.onclick=async function(){
+        var sid=b.getAttribute('data-pr-salva'); var s=state.sospesi.find(function(x){return x.id===sid;});
+        var inp=document.getElementById('prData-'+sid); var chk=document.getElementById('prTutti-'+sid);
+        var data=inp?inp.value:''; var tutti=!!(chk&&chk.checked);
+        state.promessaDraft={data:data,tutti:tutti};
+        if(!data){ state.authError='Scegli la data concordata.'; return renderListaSospesi(); }
+        var bersagli = tutti ? state.sospesi.filter(function(x){return x.clienteId===s.clienteId && saldoSospeso(x)>0;}) : [s];
+        for(var i=0;i<bersagli.length;i++){
+          var t=bersagli[i];
+          var r=await sb.from('sospesi').update({promessa_data:data}).eq('id',t.id);
+          if(r.error){ state.authError='Errore: '+r.error.message; return renderListaSospesi(); }
+          logMov('data_concordata', t.clienteId, 'Data concordata '+fmtDate(data)+' su: '+(t.descrizione||'sospeso'), null, {prima:t.promessa||null});
+          t.promessa=data;
+        }
+        state.promessaOpenId=null; state.authError='';
+        renderListaSospesi();
+        var cl=state.clienti.find(function(c){return c.id===state.selectedClienteId;}); if(cl) renderClienteDetail();
+      };
+    });
     document.querySelectorAll('[data-pay]').forEach(function(b){
       b.onclick=async function(){
         var sid=b.getAttribute('data-pay');
@@ -1110,6 +1406,8 @@
         if(ins.error) return;
         var s=state.sospesi.find(function(x){return x.id===sid;});
         s.pagamenti.push(mapPagamento(ins.data));
+        if(s.promessa){ await sb.from('sospesi').update({promessa_data:null}).eq('id',sid); s.promessa=null; }
+        if(s.tipo==='finanziamento' && s.scadenza){ await sb.from('sospesi').update({scadenza:null}).eq('id',sid); s.scadenza=null; }
         logMov('pagamento', s.clienteId, 'Pagamento su: '+(s.descrizione||'sospeso')+(metodo?' ('+metodo+')':''), importo, null);
         renderListaSospesi();
         var cliente=state.clienti.find(function(c){return c.id===state.selectedClienteId;});
@@ -1156,8 +1454,502 @@
 
   // ---------- impostazioni ----------
 
+
+  // ---------- assegni ----------
+  function nuovoDraftAssegno(){ return { id:null, subito:false, clienteId:'', nome:'', importo:'', data:todayISO(), numero:'', banca:'', sospesoId:'', nota:'' }; }
+  function renderAssegni(){
+    var f=state.assegnoForm;
+    var daVersare = state.assegni.filter(function(a){return a.stato==='da_versare';}).sort(function(a,b){var x=a.data||'', y=b.data||''; return x<y?-1:(x>y?1:0);});
+    var versati = state.assegni.filter(function(a){return a.stato==='versato';}).sort(function(a,b){return (b.dataVersato||'')<(a.dataVersato||'')?-1:1;});
+    var tot = daVersare.reduce(function(x,a){return x+a.importo;},0);
+    var formHtml='';
+    if(f){
+      var clientiOrd = state.clienti.slice().sort(function(a,b){ return nomeCompleto(a).toLowerCase()<nomeCompleto(b).toLowerCase()?-1:1; });
+      var sosp = f.clienteId ? state.sospesi.filter(function(x){return x.clienteId===f.clienteId && saldoSospeso(x)>0;}) : [];
+      formHtml = '<div class="panel ass-form" style="margin-bottom:16px;"><h2>'+(f.id?'Modifica assegno':'Nuovo assegno')+'</h2>'+
+        '<div class="field-row"><div class="field"><label class="field-label">Cliente</label><select id="asCliente"><option value="">\u2014 altro (scrivo il nome) \u2014</option>'+
+          clientiOrd.map(function(c){return '<option value="'+c.id+'" '+(f.clienteId===c.id?'selected':'')+'>'+escapeHtml(nomeCompleto(c))+'</option>';}).join('')+'</select></div>'+
+        (f.clienteId?'':'<div class="field"><label class="field-label">Nome di chi ha firmato</label><input type="text" id="asNome" value="'+escapeHtml(f.nome)+'"></div>')+'</div>'+
+        '<div class="field-row"><div class="field"><label class="field-label">Importo</label><input type="number" min="0" step="0.01" id="asImporto" value="'+escapeHtml(f.importo)+'"></div>'+
+        '<div class="field"><label class="field-label">Data da cui si pu\u00f2 versare</label>'+(f.subito?'<div class="meta-line" style="padding:10px 0;">Nessuna data: si pu\u00f2 versare gi\u00e0 da subito.</div>':'<input type="date" id="asData" value="'+escapeHtml(f.data)+'">')+'<label style="display:flex; gap:8px; align-items:center; margin-top:8px; font-size:14px;"><input type="checkbox" id="asSubito" '+(f.subito?'checked':'')+'> \u2705 Versabile subito (senza data)</label></div></div>'+
+        '<div class="field-row"><div class="field"><label class="field-label">N. assegno (facoltativo)</label><input type="text" id="asNumero" value="'+escapeHtml(f.numero)+'"></div>'+
+        '<div class="field"><label class="field-label">Banca (facoltativo)</label><input type="text" id="asBanca" value="'+escapeHtml(f.banca)+'"></div></div>'+
+        (sosp.length?'<div class="field-row"><div class="field"><label class="field-label">Per quale sospeso? (facoltativo)</label><select id="asSospeso"><option value="">\u2014 nessuno \u2014</option>'+
+          sosp.map(function(x){return '<option value="'+x.id+'" '+(f.sospesoId===x.id?'selected':'')+'>'+escapeHtml(x.descrizione||'Sospeso')+' \u2014 residuo '+fmtEUR(saldoSospeso(x))+'</option>';}).join('')+'</select></div></div>':'')+
+        '<div class="field-row"><div class="field"><label class="field-label">Nota (facoltativa)</label><input type="text" id="asNota" value="'+escapeHtml(f.nota)+'"></div></div>'+
+        (state.authError?'<div class="error-msg">'+escapeHtml(state.authError)+'</div>':'')+
+        '<div class="panel-actions"><button class="btn secondary" id="asAnnulla">Annulla</button><button class="btn" id="asSalva">Salva assegno</button></div></div>';
+    }
+    function riga(a, versato){
+      var st=statoAssegno(a);
+      var cls = st?(st.livello==='late'?'due-badge-late':(st.livello==='mid'?'due-badge-mid':'due-badge-ok')):'';
+      var sp = a.sospesoId?state.sospesi.find(function(x){return x.id===a.sospesoId;}):null;
+      return '<div class="ass-row">'+
+        '<div class="ass-date"><div class="mono ass-day">'+(a.data?fmtDate(a.data):'subito')+'</div>'+(st?'<span class="due-badge '+cls+'">'+st.testo+'</span>':'<span class="meta-line">versato il '+fmtDate(a.dataVersato)+'</span>')+'</div>'+
+        '<div class="ass-main"><strong>'+(a.clienteId?'<span class="link-mini" data-ass-cliente="'+a.clienteId+'">'+escapeHtml(nomeAssegno(a))+'</span>':escapeHtml(nomeAssegno(a)))+'</strong>'+
+          '<div class="meta-line">'+[a.numero?'n. '+escapeHtml(a.numero):'', a.banca?escapeHtml(a.banca):'', sp?'per: '+escapeHtml(sp.descrizione||'sospeso'):'', a.nota?escapeHtml(a.nota):''].filter(Boolean).join(' \u00b7 ')+'</div>'+
+          (a.creatoDa?'<div class="meta-line">Registrato da: '+escapeHtml(a.creatoDa)+'</div>':'')+'</div>'+
+        '<div class="mono ass-amt">'+fmtEUR(a.importo)+'</div>'+
+        '<div class="ass-actions">'+(versato?
+          '<button class="btn secondary small" data-ass-annulla="'+a.id+'">Annulla versamento</button>':
+          '<button class="btn small" data-ass-versato="'+a.id+'">\u2713 Versato</button><button class="btn secondary small" data-ass-edit="'+a.id+'">Modifica</button>')+
+          '<button class="btn danger small" data-ass-del="'+a.id+'">Elimina</button></div></div>';
+    }
+    root.innerHTML = topbarHtml()+sezioniHtml('assegni')+(isAdmin()?pannelloVisibilitaAssegni():'')+
+      '<div class="panel ass-lista"><div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;"><h2 style="margin:0;">\ud83e\uddfe Assegni da versare</h2>'+
+        '<button class="btn" id="asNuovo">+ Nuovo assegno</button></div>'+
+        '<div class="meta-line" style="margin:6px 0 12px;">'+daVersare.length+' assegni \u00b7 totale da incassare <strong class="mono">'+fmtEUR(tot)+'</strong></div>'+
+        (daVersare.length? daVersare.map(function(a){return riga(a,false);}).join('') : '<div class="meta-line">Nessun assegno da versare.</div>')+
+      '</div>'+
+      (f?formHtml.replace('style="margin-bottom:16px;"','style="margin-top:16px;"'):'')+
+      '<div class="panel ass-versati" style="margin-top:16px;"><div class="back-link" id="asToggleVersati" style="margin:0;">'+(state.assegniShowVersati?'\u2212':'+')+' Assegni gi\u00e0 versati ('+versati.length+')</div>'+
+        (state.assegniShowVersati ? (versati.length?versati.slice(0,40).map(function(a){return riga(a,true);}).join(''):'<div class="meta-line">Nessuno.</div>') : '')+
+      '</div>';
+    wireTopbarSettings();
+    wireSezioni(); wireVisibilitaAssegni(renderAssegni);
+    document.getElementById('asNuovo').onclick=function(){ state.assegnoForm=nuovoDraftAssegno(); state.authError=''; renderAssegni(); };
+    document.getElementById('asToggleVersati').onclick=function(){ state.assegniShowVersati=!state.assegniShowVersati; renderAssegni(); };
+    document.querySelectorAll('[data-ass-cliente]').forEach(function(sp){ sp.onclick=function(){ state.selectedClienteId=sp.getAttribute('data-ass-cliente'); state.view='cliente'; render(); }; });
+    if(f){
+      var rd=function(){
+        var g=function(id){ var e=document.getElementById(id); return e?e.value:null; };
+        if(g('asNome')!==null) f.nome=g('asNome'); if(g('asImporto')!==null) f.importo=g('asImporto'); if(g('asData')!==null) f.data=g('asData');
+        if(g('asNumero')!==null) f.numero=g('asNumero'); if(g('asBanca')!==null) f.banca=g('asBanca'); if(g('asNota')!==null) f.nota=g('asNota');
+        if(g('asSospeso')!==null) f.sospesoId=g('asSospeso');
+      };
+      var cs=document.getElementById('asSubito'); if(cs) cs.onchange=function(){ rd(); f.subito=cs.checked; if(!f.subito && !f.data) f.data=todayISO(); renderAssegni(); };
+      document.getElementById('asCliente').onchange=function(){ rd(); f.clienteId=this.value; f.sospesoId=''; renderAssegni(); };
+      document.getElementById('asAnnulla').onclick=function(){ state.assegnoForm=null; state.authError=''; renderAssegni(); };
+      document.getElementById('asSalva').onclick=async function(){
+        rd(); state.authError='';
+        var imp=parseFloat(String(f.importo).replace(',','.'));
+        if(!imp||imp<=0){ state.authError='Inserisci l\'importo dell\'assegno.'; return renderAssegni(); }
+        if(!f.data && !f.subito){ state.authError='Inserisci la data da cui si pu\u00f2 versare, oppure spunta "Versabile subito".'; return renderAssegni(); }
+        if(!f.clienteId && !(f.nome||'').trim()){ state.authError='Scegli un cliente o scrivi il nome di chi ha firmato.'; return renderAssegni(); }
+        var row={ cliente_id:f.clienteId||null, cliente_nome:f.clienteId?'':(f.nome||'').trim(), importo:imp, data_versamento:(f.subito?null:f.data), numero:(f.numero||'').trim(), banca:(f.banca||'').trim(), sospeso_id:f.sospesoId||null, nota:(f.nota||'').trim() };
+        var nome = f.clienteId?nomeCompleto(clienteDi(f.clienteId)):row.cliente_nome;
+        if(f.id){
+          var r=await sb.from('assegni').update(row).eq('id',f.id);
+          if(r.error){ state.authError='Errore: '+r.error.message; return renderAssegni(); }
+          var a=state.assegni.find(function(x){return x.id===f.id;}); var prima=rawAssegno(a);
+          Object.assign(a, mapAssegno(Object.assign({id:a.id, stato:a.stato, data_versato:a.dataVersato, creato_da:a.creatoDa}, row)));
+          logMov('assegno_modificato', row.cliente_id, 'Assegno di '+nome+' modificato', imp, {prima:prima});
+        } else {
+          row.creato_da=currentName();
+          var ins=await sb.from('assegni').insert(row).select().single();
+          if(ins.error){ state.authError='Errore nel salvataggio: '+ins.error.message; return renderAssegni(); }
+          state.assegni.push(mapAssegno(ins.data));
+          logMov('assegno_creato', row.cliente_id, 'Assegno di '+nome+(f.subito?' versabile subito':' da versare il '+fmtDate(f.data)), imp, null);
+        }
+        state.assegnoForm=null; renderAssegni();
+      };
+    }
+    document.querySelectorAll('[data-ass-edit]').forEach(function(b){ b.onclick=function(){
+      var a=state.assegni.find(function(x){return x.id===b.getAttribute('data-ass-edit');});
+      state.assegnoForm={ id:a.id, clienteId:a.clienteId||'', nome:a.nome, importo:String(a.importo), data:a.data||todayISO(), subito:!a.data, numero:a.numero, banca:a.banca, sospesoId:a.sospesoId||'', nota:a.nota };
+      state.authError=''; renderAssegni(); window.scrollTo(0,document.body.scrollHeight);
+    }; });
+    document.querySelectorAll('[data-ass-versato]').forEach(function(b){ b.onclick=async function(){
+      var a=state.assegni.find(function(x){return x.id===b.getAttribute('data-ass-versato');});
+      var oggi=todayISO();
+      var r=await sb.from('assegni').update({stato:'versato', data_versato:oggi}).eq('id',a.id); if(r.error) return;
+      a.stato='versato'; a.dataVersato=oggi;
+      logMov('assegno_versato', a.clienteId, 'Assegno di '+nomeAssegno(a)+' versato in banca', a.importo, null);
+      var sp=a.sospesoId?state.sospesi.find(function(x){return x.id===a.sospesoId;}):null;
+      if(sp && saldoSospeso(sp)>0){
+        var imp=Math.min(a.importo, saldoSospeso(sp));
+        if(confirm('Registrare anche il pagamento di '+fmtEUR(imp)+' sul sospeso "'+(sp.descrizione||'sospeso')+'"?')){
+          var ins=await sb.from('pagamenti').insert({ sospeso_id:sp.id, importo:imp, data:oggi, metodo:'assegno' }).select().single();
+          if(!ins.error){
+            sp.pagamenti.push(mapPagamento(ins.data));
+            if(sp.promessa){ await sb.from('sospesi').update({promessa_data:null}).eq('id',sp.id); sp.promessa=null; }
+            if(sp.tipo==='finanziamento' && sp.scadenza){ await sb.from('sospesi').update({scadenza:null}).eq('id',sp.id); sp.scadenza=null; }
+            logMov('pagamento', sp.clienteId, 'Pagamento con assegno su: '+(sp.descrizione||'sospeso'), imp, null);
+          }
+        }
+      }
+      renderAssegni();
+    }; });
+    document.querySelectorAll('[data-ass-annulla]').forEach(function(b){ b.onclick=async function(){
+      var a=state.assegni.find(function(x){return x.id===b.getAttribute('data-ass-annulla');});
+      if(!confirm('Rimettere questo assegno tra quelli da versare? Un eventuale pagamento gi\u00e0 registrato sul sospeso non viene toccato.')) return;
+      var r=await sb.from('assegni').update({stato:'da_versare', data_versato:null}).eq('id',a.id); if(r.error) return;
+      a.stato='da_versare'; a.dataVersato=null;
+      logMov('assegno_modificato', a.clienteId, 'Versamento annullato: assegno di '+nomeAssegno(a), a.importo, null);
+      renderAssegni();
+    }; });
+    document.querySelectorAll('[data-ass-del]').forEach(function(b){ b.onclick=async function(){
+      var a=state.assegni.find(function(x){return x.id===b.getAttribute('data-ass-del');});
+      if(!confirm('Eliminare l\'assegno di '+nomeAssegno(a)+' da '+fmtEUR(a.importo)+'?')) return;
+      await logMov('assegno_eliminato', a.clienteId, 'Assegno eliminato: '+nomeAssegno(a)+(a.data?' del '+fmtDate(a.data):' (versabile subito)'), a.importo, {row:rawAssegno(a)});
+      await sb.from('assegni').delete().eq('id',a.id);
+      state.assegni=state.assegni.filter(function(x){return x.id!==a.id;});
+      renderAssegni();
+    }; });
+  }
+
+  // ---------- sezione Da verificare ----------
+  
+var Verifiche=(function(){
+  var pad=function(n){return ('0'+n).slice(-2);};
+  var iso=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+  var oggi=function(){return iso(new Date());};
+  var piu=function(n){var d=new Date(); d.setDate(d.getDate()+n); return iso(d);};
+  var giorniDa=function(s){return Math.round((new Date(oggi()+'T00:00:00')-new Date(s+'T00:00:00'))/86400000);};
+  var fmtD=function(s){return s?s.split('-').reverse().join('/'):'';};
+  var fmtE=function(n){return Number(n).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var nid=function(){ if(window.crypto&&crypto.randomUUID) return crypto.randomUUID(); return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0; return (c==='x'?r:(r&3|8)).toString(16);}); };
+
+  // stati: raccolta -> lavorazione -> sospeso | stralciato   (in lavorazione, "approf" = da approfondire)
+  function V(n,tel,imp,orig,nota,stato,x){var o={creatoDa:currentName(),id:nid(),nome:n,tel:tel,importo:imp,origine:orig,nota:nota,stato:stato,motivo:'',ricontatto:'',storia:[],esito:null}; for(var k in (x||{})) o[k]=x[k]; return o;}
+
+  var norm=function(t){ return normNome(t).split(' ').filter(Boolean).sort().join(' '); }, cifre=function(t){ return normTel(t); };
+  var S={modId:null,unisciId:null,nf:null,subS:'tutti',sub:'tutte',scelta:null,nota:'',undo:null,toast:'',exp:null,voci:[],errore:'',ignora:leggiIgnora(),tab:'lavorazione',sel:{},aperto:null,storia:{},delId:null,nuova:false,elenco:false,err:'',q:''};
+  var app=root;
+  function clientiBase(){ return state.clienti.map(function(c){ return {id:c.id,nome:nomeCompleto(c),tel:c.telefono||''}; }); }
+  function cliDett(c){ var ss=state.sospesi.filter(function(s){return s.clienteId===c.id && saldoSospeso(s)>0;}); var sol=state.solleciti.filter(function(z){return z.clienteId===c.id;}).map(function(z){return z.data;}).sort().pop()||'';
+    return {id:c.id,nome:c.nome,tel:c.tel,ultimoSollecito:sol,sospesi:ss.map(function(s){return {desc:s.descrizione||'Sospeso',residuo:saldoSospeso(s),testo:'aperto da '+giorniDa(s.dataApertura)+' gg'};})}; }
+  function cliV(id){ var c=clientiBase().find(function(z){return z.id===id;}); return c?cliDett(c):null; }
+  function leggiIgnora(){ try{ return JSON.parse(localStorage.getItem('verifiche_ignora')||'{}')||{}; }catch(e){ return {}; } }
+  function salvaIgnora(){ try{ localStorage.setItem('verifiche_ignora',JSON.stringify(S.ignora)); }catch(e){} }
+  function rowDa(x){ return {id:x.id,nome:x.nome,telefono:x.tel||'',importo:x.importo,origine:x.origine||'',descrizione:x.nota||'',data_apertura:x.dataApertura||null,pagato:x.pagato||0,tipo:x.tipo||'dilazione',cadenza_giorni:x.cadenza||null,scadenza:x.scadenza||null,bonifico:!!x.bonifico,stato:x.stato,motivo:x.motivo||'',ricontatto:x.ricontatto||null,da_chiamare_ora:!!x.oggi,motivo_stralcio:x.motivoStr||null,storia:x.storia||[],esito:x.esito||null,cliente_id:x.clienteId||null,sospeso_id:x.sospesoId||null,creato_da:x.creatoDa||currentName()}; }
+  function voceDa(r){ return {id:r.id,nome:r.nome||'',tel:r.telefono||'',importo:Number(r.importo)||0,origine:r.origine||'',nota:r.descrizione||'',dataApertura:r.data_apertura||'',pagato:Number(r.pagato)||0,tipo:r.tipo||'dilazione',cadenza:r.cadenza_giorni||null,scadenza:r.scadenza||'',bonifico:!!r.bonifico,stato:r.stato,motivo:r.motivo||'',ricontatto:r.ricontatto||'',oggi:!!r.da_chiamare_ora,motivoStr:r.motivo_stralcio||undefined,storia:Array.isArray(r.storia)?r.storia:[],esito:r.esito||null,clienteId:r.cliente_id||null,sospesoId:r.sospeso_id||null,creatoDa:r.creato_da||''}; }
+  async function sync(x){ try{ var r=await sb.from('verifiche').upsert(rowDa(x)); if(r.error) throw r.error; }catch(e){ S.toast='⚠ Non sono riuscito a salvare ('+(e.message||e)+'). Riprova.'; S.undo=null; vfRender(); } }
+  function carica(rows,err){ S.errore=err||''; S.voci=(rows||[]).map(voceDa); }
+  function urgenti(){ return S.voci.filter(function(x){return x.stato==='lavorazione' && urgente(x);}).length; }
+  async function creaSospesoReale(cid,d,nota){ var ins=await sb.from('sospesi').insert({cliente_id:cid,descrizione:d.descrizione||'',nota:nota||'',tipo:d.tipo||'dilazione',data_apertura:d.dataApertura||todayISO(),scadenza:d.scadenza||null,importo_iniziale:d.importo,bonifico:!!d.bonifico,cadenza_giorni:d.tipo==='finanziamento'?(d.cadenza||30):null,creato_da:currentName()}).select('*, pagamenti(*)').single();
+    if(ins.error) return {error:'Errore nel salvataggio del sospeso: '+ins.error.message};
+    var sp=mapSospeso(ins.data); state.sospesi.unshift(sp); logMov('sospeso_creato',cid,'Sospeso da “Da verificare”: '+(d.descrizione||'senza descrizione'),d.importo,null);
+    return {id:sp.id,undo:async function(){ await sb.from('sospesi').delete().eq('id',sp.id); state.sospesi=state.sospesi.filter(function(z){return z.id!==sp.id;}); logMov('verifica_annullata',cid,'Annullato subito: sospeso “'+(d.descrizione||'senza descrizione')+'” (da “Da verificare”)',d.importo,null); }}; }
+  async function trovaOCreaCliente(x){
+    if(x.clienteId && state.clienti.some(function(c){return c.id===x.clienteId;})) return {id:x.clienteId};
+    var m=clientiBase().filter(function(c){ return norm(c.nome)===norm(x.nome) || (cifre(x.tel).length>=6 && cifre(x.tel)===cifre(c.tel)); });
+    if(m.length) return {id:m[0].id};
+    var parti=x.nome.trim().split(/\s+/), nm=parti[0]||x.nome, cg=parti.slice(1).join(' ');
+    var ins=await sb.from('clienti').insert({nome:nm,cognome:cg,telefono:x.tel||'',paese:'',indirizzo:'',fatturazione:'',note:'',creato_da:currentName()}).select().single();
+    if(ins.error) return {error:'Errore nella creazione del cliente: '+ins.error.message};
+    var cl=mapCliente(ins.data); state.clienti.unshift(cl); logMov('cliente_creato',cl,'Nuovo cliente (da “Da verificare”)',null,null);
+    return {id:cl.id,creato:true}; }
+  var trova=function(id){return S.voci.find(function(x){return x.id===id;});};
+  var conta=function(st){return S.voci.filter(function(x){return x.stato===st;}).length;};
+  var somma=function(st){return S.voci.filter(function(x){return x.stato===st;}).reduce(function(a,x){return a+x.importo;},0);};
+
+  var STATI_TXT={};
+  var MOTIVI_STR=['Ha già pagato (lo dice il cliente)','Non rintracciabile','Deceduto','Debito non dovuto o errore','Troppo vecchio, non lo inseguiamo','Altro'];
+  var HINT={raccolta:'',
+    lavorazione:'Tutte le voci su cui state lavorando: grigie = da contattare, verdi = hanno risposto, rosse = non rispondono. Il percorso finisce solo quando decidi: Sospesi o Stralciati.',
+    sospeso:'Le voci confermate: sono passate nell’area Sospesi.',
+    stralciato:'Le voci chiuse senza incasso: hanno già pagato, non sono rintracciabili, deceduti, errori... Se vuoi, le puoi eliminare per sempre.'};
+
+  function passo(st,n,t,cls){return '<div class="passo '+(cls||'')+' '+(S.tab===st?'sel':'')+'" data-act="tab" data-v="'+st+'"><div class="n">'+n+'</div><div class="t">'+t+'</div><div class="v">'+conta(st)+(conta(st)===1?' voce':' voci')+(st==='stralciato'?'':' · '+fmtE(somma(st)))+'</div></div>';}
+
+  // chi ha risposto: verde = ci ho già lavorato, aspetto; giallo = a breve tocca a me (o nessuna data); rosso = tocca a me adesso
+  function urgente(x){ var g=grado(x); if(g==='risposto') return colRisp(x)==='giallo'; if(g==='nr') return !x.ricontatto||giorniDa(x.ricontatto)>=0; return !!x.oggi; }
+  var GG_DEFAULT=7; // se non metto una data, dopo quanti giorni dall'ultima chiamata torna da richiamare
+  function colRisp(x){ if(x.ricontatto) return giorniDa(x.ricontatto)<0?'verde':'giallo'; var u=ultimaData(x); return (u&&giorniDa(u)<GG_DEFAULT)?'verde':'giallo'; }
+  function grado(x){ return x.motivo||'nuovo'; }
+  function nGrado(g){ return S.voci.filter(function(x){return x.stato==='lavorazione' && grado(x)===g;}).length; }
+  function stessa(a,b){ return a.id!==b.id && (norm(a.nome)===norm(b.nome) || (cifre(a.tel).length>=6 && cifre(a.tel)===cifre(b.tel))); }
+  function fratelli(x){ return S.voci.filter(function(y){return y.stato==='lavorazione' && x.stato==='lavorazione' && stessa(x,y);}); }
+  function tentativi(x){ var n=0; for(var i=x.storia.length-1;i>=0;i--){ if(x.storia[i].tipo==='nr') n++; else break; } return n; }
+  function ultimaData(x){ return x.storia.length? x.storia[x.storia.length-1].data : ''; }
+  function chiamatoOggi(x){ return x.storia.length && x.storia[x.storia.length-1].data===oggi(); }
+  function lista(){
+    var q=S.q.trim().toLowerCase();
+    var l=S.voci.filter(function(x){return x.stato===S.tab && (S.tab!=='lavorazione'||S.sub==='tutte'||grado(x)===S.sub) && (S.tab!=='stralciato'||S.subS==='tutti'||x.motivoStr===S.subS) && (!q||(x.nome+' '+x.nota+' '+x.origine+' '+x.tel).toLowerCase().indexOf(q)>=0);});
+    if(S.tab==='lavorazione') l.sort(function(a,b){
+      var ca=chiamatoOggi(a)?1:0, cb=chiamatoOggi(b)?1:0; if(ca!==cb) return ca-cb;
+      var rk=function(x){ var g=grado(x); if(g==='risposto'){ var c=colRisp(x); return c==='giallo'?0:4; } return g==='nr'?0:1; };
+      if(rk(a)!==rk(b)) return rk(a)-rk(b);
+      var ka=a.ricontatto||ultimaData(a)||'0000', kb=b.ricontatto||ultimaData(b)||'0000'; return ka<kb?-1:(ka>kb?1:0);
+    });
+    return l;
+  }
+
+  function pannello(x){
+    var sc=S.scelta, h='<div class="inline"><button class="xchiudi" data-act="chiudi" title="Chiudi (Esc)" aria-label="Chiudi">×</button><strong>Registra la chiamata</strong>'+
+      '<label>Cosa ha detto il cliente (facoltativo)</label><textarea id="pNota" placeholder="es. dice che passa la settimana prossima...">'+esc(S.nota)+'</textarea>';
+    if(!sc){
+      h+='<label>Com’è andata?</label><div class="scelte">'+
+        '<button class="scelta s-dub" data-act="scegli" data-v="risposto"><b>Ha risposto, ci fa sapere</b><span>resta in lavorazione, in verde</span></button>'+
+        '<button class="scelta s-nr" data-act="scegli" data-v="nr"><b>Non ha risposto</b><span>resta in lavorazione, in rosso</span></button></div>'+
+        '<div class="decisioni"><div class="dec-tit">Decisione definitiva: la voce esce dalla lavorazione</div>'+
+        '<button class="scelta s-ok grande" data-act="scegli" data-v="sospeso"><b>✓ Confermalo come sospeso sicuro</b><span>Passa nei Sospesi veri: da qui in poi il credito è certo. Premilo solo dopo aver sentito il cliente.</span></button>'+
+        '<button class="scelta s-no" data-act="scegli" data-v="stralciato"><b>✗ Stralcia</b><span>non c’è più niente da incassare</span></button></div>';
+    } else {
+      h+='<div class="scelto"><span>Esito: <b>'+({sospeso:'✓ Sospeso sicuro',stralciato:'✗ Stralcia',risposto:'Ha risposto, ci fa sapere',nr:'Non ha risposto'}[sc])+'</b></span> <button class="link" data-act="scegli" data-v="">cambia</button></div>';
+      if(sc==='sospeso') h+='<div class="avviso-ok">⚠ Stai confermando che il debito di <strong>'+esc(x.nome)+'</strong> esiste davvero. La voce passerà nei <strong>Sospesi veri</strong> e sarà considerata un credito certo: controlla importo e scadenza prima di confermare.</div><div class="row2"><div><label>Importo che resta (€)</label><input type="number" step="0.01" id="pImp" value="'+x.importo+'"></div><div><label>Tipo</label><select id="pTipo"><option value="dilazione" '+(x.tipo!=='finanziamento'?'selected':'')+'>Dilazione</option><option value="finanziamento" '+(x.tipo==='finanziamento'?'selected':'')+'>Finanziamento</option></select></div></div>'+
+        '<label>Scadenza: entro quando passerà (facoltativa)</label><input type="date" id="pScad" value="'+esc(x.scadenza||'')+'"><div class="rapidi">'+[7,15,30].map(function(n){return '<button type="button" class="link" data-act="scad" data-v="'+n+'">+'+n+' gg</button>';}).join(' · ')+' · <button type="button" class="link" data-act="scad" data-v="0">nessuna</button></div>';
+      if(sc==='stralciato') h+='<label>Perché la stralciamo?</label><div class="motivi">'+MOTIVI_STR.map(function(m,i){return '<label class="radio"><input type="radio" name="pMot" value="'+esc(m)+'"> '+esc(m)+'</label>';}).join('')+'</div><div class="meta">La voce non si cancella: resta nell’archivio “Stralciati”, con il motivo.</div>';
+      if(sc==='nr') h+='<div class="meta">Annotiamo il tentativo. Scrivi sopra, se vuoi, cosa hai provato (es. numero staccato).</div>';
+      if(sc==='risposto'||sc==='nr') h+='<label>'+(sc==='risposto'?'Quando richiamarlo (es. “richiamami fra una settimana”)':'Quando riprovare')+' — facoltativo'+(sc==='risposto'?' (se vuoto: '+GG_DEFAULT+' giorni)':'')+'</label><input type="date" id="pRic" value="'+esc(x.ricontatto||'')+'"><div class="rapidi">'+(sc==='nr'?[1,3,7]:[3,7,15,30]).map(function(n){return '<button type="button" class="link" data-act="ric" data-v="'+n+'">'+(n===1?'domani':(n===7?'tra 1 settimana':(n===15?'tra 2 settimane':(n===30?'tra 1 mese':'tra '+n+' giorni'))))+'</button>';}).join(' · ')+' · <button type="button" class="link" data-act="ric" data-v="0">nessuna data</button></div>';
+      h+=(S.err?'<div class="err">'+esc(S.err)+'</div>':'')+'<div class="azioni"><button class="btn '+(sc==='stralciato'?'danger':'')+'" data-act="esito" data-v="'+sc+'" data-id="'+x.id+'">'+({sospeso:'Sì, lo confermo: passa nei Sospesi sicuri',stralciato:'Stralcia la voce',risposto:'Segna: ha risposto',nr:'Registra: non ha risposto'}[sc])+'</button></div>';
+    }
+    return h+'<div class="azioni"><button class="btn secondary small" data-act="chiudi">Chiudi</button></div></div>';
+  }
+
+  var STA={raccolta:'da chiamare',lavorazione:'in lavorazione',riprendere:'da riprendere',sospeso:'passata ai Sospesi',stralciato:'stralciata'};
+  function eta(d){ var g=giorniDa(d); if(g<45) return g+' giorni'; var m=Math.round(g/30.44); if(m<24) return m+' mesi'; var a=Math.floor(m/12), r=m%12; return a+(a===1?' anno':' anni')+(r?' e '+r+' mesi':''); }
+  var ESITO_TXT={};
+  function dossier(x){
+    var alt=S.voci.filter(function(y){return y.id!==x.id && (norm(y.nome)===norm(x.nome) || (cifre(x.tel).length>=6 && cifre(x.tel)===cifre(y.tel)));});
+    var cl=clientiBase().filter(function(c){return norm(c.nome)===norm(x.nome) || (cifre(x.tel).length>=6 && cifre(x.tel)===cifre(c.tel));}).map(cliDett);
+    var n=x.storia.length, u=n?x.storia[n-1]:null;
+    var tile=function(l,v,sub){return '<div class="tl"><div class="l">'+l+'</div><div class="v">'+v+'</div>'+(sub?'<div class="s">'+sub+'</div>':'')+'</div>';};
+    var h='<div class="tiles">'+
+      tile('Cos’era', esc(x.nota)||'non indicato', [x.tipo==='finanziamento'?'finanziamento a rate':'', esc(x.origine)].filter(Boolean).join(' · '))+
+      tile('Aperto', x.dataApertura?fmtD(x.dataApertura):'data non nota', x.dataApertura?eta(x.dataApertura)+' fa':'')+
+      tile('Pagato in passato', x.pagato?fmtE(x.pagato):'niente', x.pagato?'su '+fmtE(x.importo+x.pagato)+' originari':'nessun pagamento noto')+
+      tile('Chiamate', n?n+(n===1?' chiamata':' chiamate'):'mai chiamato', u?'ultima il '+fmtD(u.data)+(tentativi(x)?' · '+tentativi(x)+' senza risposta di fila':''):'')+
+    '</div>';
+    var note=[];
+    if(cl.length) note.push('📒 Già cliente: '+cl[0].sospesi.length+(cl[0].sospesi.length===1?' sospeso aperto':' sospesi aperti')+' ('+fmtE(cl[0].sospesi.reduce(function(a,z){return a+z.residuo;},0))+'), ultimo sollecito '+fmtD(cl[0].ultimoSollecito));
+    if(alt.length) note.push('👥 '+(alt.length===1?'Un’altra voce':alt.length+' altre voci')+' a questo nome: '+alt.map(function(y){return '<button class="link" data-act="vai-voce" data-id="'+y.id+'">'+fmtE(y.importo)+'</button>';}).join(', '));
+    h+=(note.length?'<div class="note-riga">'+note.join(' &nbsp;·&nbsp; ')+'</div>':'');
+    if(u && !(x.stato==='lavorazione' && x.motivo)) h+='<div class="note-riga"><strong>Ultima chiamata:</strong> '+esc(u.testo)+(n>1?' <button class="link" data-act="storia" data-id="'+x.id+'">'+(S.storia[x.id]?'nascondi':'tutta la storia ('+n+')')+'</button>':'')+'</div>'+
+      (S.storia[x.id]?'<div class="storia ult">'+x.storia.slice().reverse().map(function(c){return '<div><strong>'+fmtD(c.data)+'</strong> · '+esc(c.chi)+': '+esc(c.testo)+'</div>';}).join('')+'</div>':'');
+    return h;
+  }
+  function storiaBlock(x){ var n=x.storia.length; if(n<2) return '';
+    return ' <button class="link" data-act="storia" data-id="'+x.id+'">'+(S.storia[x.id]?'nascondi la storia':'tutta la storia ('+n+')')+'</button>'+
+      (S.storia[x.id]?'<div class="storia ult" style="margin-top:6px;">'+x.storia.slice().reverse().map(function(c){return '<div><strong>'+fmtD(c.data)+'</strong> · '+esc(c.chi)+': '+esc(c.testo)+'</div>';}).join('')+'</div>':''); }
+  function card(x){
+    var ult=x.storia.length?x.storia[x.storia.length-1]:null, tag='', ap=(S.exp===x.id);
+    if(x.stato==='lavorazione' && chiamatoOggi(x)) tag+='<span class="tag t-fatto">✓ chiamato oggi</span>';
+    var sotto='', az='', pan='', gr=(x.stato==='lavorazione'?grado(x):'');
+    if(x.stato==='stralciato' && x.motivoStr) tag+='<span class="tag t-str">✗ '+esc(x.motivoStr)+'</span>';
+    if(gr==='nuovo') tag+='<span class="tag t-nuovo">⚪ da contattare</span>';
+    if(gr==='risposto'){
+      var rg=x.ricontatto?giorniDa(x.ricontatto):null, ultR=null; for(var q=x.storia.length-1;q>=0;q--){ if(x.storia[q].tipo!=='nr'){ ultR=x.storia[q]; break; } }
+      var cr=colRisp(x);
+      tag+='<span class="tag t-'+cr+'">'+({verde:'🟢',giallo:'🟡'}[cr])+(cr==='verde'?' ha risposto, ci fa sapere':' da richiamare')+'</span>'+(x.ricontatto?'<span class="tag '+(rg>=0?'t-late':'')+'">'+(rg>0?'da richiamare da '+rg+(rg===1?' giorno':' giorni'):(rg===0?'da richiamare oggi':'da richiamare tra '+(-rg)+(rg===-1?' giorno':' giorni')))+'</span>':'');
+      if(ap && ultR) sotto+='<div class="box-risp"><strong>💬 Ha detto ('+fmtD(ultR.data)+', '+(giorniDa(ultR.data)===0?'oggi':giorniDa(ultR.data)+' gg fa')+'):</strong> '+esc(ultR.testo)+storiaBlock(x)+'</div>';
+    }
+    if(gr==='nr'){
+      var tn=tentativi(x);
+      tag+='<span class="tag '+(tn>=3?'t-late':'t-nr')+'">📵 non ha risposto · '+tn+(tn===1?' tentativo':' tentativi')+'</span>';
+      if(x.ricontatto){ var rn=giorniDa(x.ricontatto); tag+='<span class="tag '+(rn>=0?'t-late':'')+'">'+(rn>0?'da riprovare da '+rn+(rn===1?' giorno':' giorni'):(rn===0?'da riprovare oggi':'riprovare tra '+(-rn)+(rn===-1?' giorno':' giorni')))+'</span>'; }
+      if(ap) sotto+='<div class="box-nr"><strong>📵 '+tn+(tn===1?' tentativo':' tentativi')+' senza risposta</strong> · ultimo il '+fmtD(ultimaData(x))+' ('+(giorniDa(ultimaData(x))===0?'oggi':giorniDa(ultimaData(x))+' gg fa')+')'+storiaBlock(x)+
+        (tn>=3?'<div class="meta" style="color:#7a2a20;margin-top:4px;">Già '+tn+' tentativi: se non lo raggiungiamo, valuta se stralciarlo. <button class="link" data-act="stralcia-nr" data-id="'+x.id+'">Stralcia: non rintracciabile</button></div>':'')+
+        '<div class="meta" style="margin-top:4px;">Come raggiungerlo: riprova a un altro orario · cerca un altro numero · chiedi a un parente o conoscente · passa in negozio</div></div>';
+    }
+    if(ap && (gr==='risposto'||gr==='nr')) sotto+='<div class="ricrow"><span>📅 <strong>'+(gr==='risposto'?'Richiamare il':'Riprovare il')+'</strong></span><input type="date" id="rcData" value="'+esc(x.ricontatto||'')+'"><button class="btn secondary small" data-act="ric-salva" data-id="'+x.id+'">Imposta</button><span class="rapidi">'+[3,7,15,30].map(function(n){return '<button type="button" class="link" data-act="ric2" data-v="'+n+'">+'+n+' gg</button>';}).join(' · ')+' · <button type="button" class="link" data-act="ric2" data-v="0">togli</button></span></div>';
+    if(x.stato!=='lavorazione' && !ap && ult) sotto+='<div class="ult"><strong>Ultima chiamata '+fmtD(ult.data)+'</strong> · '+esc(ult.testo)+'</div>';
+    if(x.esito) sotto+='<div class="meta" style="margin-top:6px;"><em>'+fmtD(x.esito.data)+' · '+esc(x.esito.chi)+': '+esc(x.esito.testo)+'</em></div>';
+    if(x.stato==='lavorazione'){
+      az='<div class="azioni"><button class="btn small" data-act="apri" data-id="'+x.id+'">📞 Registra chiamata</button><button class="btn secondary small" data-act="nonrisp" data-id="'+x.id+'">Non ha risposto</button>'+(gr==='nuovo'?'<button class="link" data-act="oggi" data-id="'+x.id+'">'+(x.oggi?'↩ rimetti in attesa':'→ chiamo adesso')+'</button>':'')+'</div>';
+      az=az.replace(/<\/div>$/,'<button class="link" data-act="unisci" data-id="'+x.id+'">👥 stessa persona di…</button></div>');
+      if(ap) az+='<div class="azioni" style="margin-top:6px"><button class="btn secondary small" data-act="mod" data-id="'+x.id+'">✏️ Modifica questo sospeso</button><button class="btn secondary small" data-act="nf-add-g" data-id="'+x.id+'">➕ Aggiungi un altro sospeso a questa persona</button></div>';
+      if(S.modId===x.id) pan+=modForm(x);
+      if(S.unisciId===x.id){ var altriP=S.voci.filter(function(y){return y.stato==='lavorazione'&&y.id!==x.id&&!stessa(x,y);}); pan+='<div class="ricrow"><span>👥 <strong>È la stessa persona di:</strong></span><select id="uniSel">'+altriP.map(function(y){return '<option value="'+y.id+'">'+esc(y.nome)+(y.tel?' · '+esc(y.tel):'')+' · '+fmtE(y.importo)+'</option>';}).join('')+'</select><button class="btn secondary small" data-act="unisci-ok" data-id="'+x.id+'">Raggruppa</button><button class="link" data-act="unisci-x">Annulla</button></div>'; }
+      if(S.aperto===x.id) pan=pannello(x);
+    } else if(x.stato==='sospeso' && x.clienteId){
+      az='<div class="azioni"><button class="btn secondary small" data-act="apri-cliente" data-id="'+x.id+'">📒 Apri il cliente nei Sospesi</button></div>';
+    } else if(x.stato==='stralciato'){
+      az='<div class="azioni"><button class="btn secondary small" data-act="riapri" data-id="'+x.id+'">↩ Rimetti in lavorazione</button><button class="btn danger small" data-act="del" data-id="'+x.id+'">🗑 Elimina per sempre</button></div>'+
+        (S.delId===x.id?'<div class="inline"><strong>Eliminare per sempre questa voce?</strong><div class="meta">Non si potrà più recuperare.</div><div class="azioni"><button class="btn danger small" data-act="del-ok" data-id="'+x.id+'">Sì, elimina per sempre</button><button class="btn secondary small" data-act="del-no">Annulla</button></div></div>':'');
+    }
+    return '<div class="voce '+(ap?'aperta':'')+' '+(gr&&gr!=='risposto'?'g-'+gr:'')+(gr==='risposto'?' g-r-'+colRisp(x):'')+'" data-riga="'+x.id+'"><div class="head" data-act="toggle" data-id="'+x.id+'"><div class="l">'+(x.stato==='raccolta'?'<input type="checkbox" class="chk" data-act="sel" data-id="'+x.id+'" '+(S.sel[x.id]?'checked':'')+'>':'')+
+      '<div><h3><span class="chev">'+(ap?'▾':'▸')+'</span> '+esc(x.nome)+'</h3><div class="meta">'+[x.tel?'📞 '+esc(x.tel):'',esc(x.origine),esc(x.nota)].filter(Boolean).join(' · ')+'</div>'+tag+'</div></div>'+
+      '<div class="mono amt">'+fmtE(x.importo)+'</div></div>'+(ap?dossier(x):'')+sotto+az+pan+'</div>';
+  }
+
+  function nfVuoto(){ return {step:1,altri:false,dup:null,dupOk:false,c:{nome:'',cognome:'',telefono:'',paese:'',indirizzo:'',fatturazione:'',note:''},s:{tipo:'dilazione',cadenza:'30',desc:'',importo:'',data:oggi(),hasScad:false,scad:'',bonifico:false,nota:'',pagato:''}}; }
+  function leggiNf(){ var f=S.nf; if(!f) return; var g=function(i){var e=document.getElementById(i); return e?e.value:null;}, ck=function(i){var e=document.getElementById(i); return e?e.checked:null;};
+    if(f.step===1){ ['Nome:nome','Cognome:cognome','Telefono:telefono','Paese:paese','Indirizzo:indirizzo','Fatturazione:fatturazione','Note:note'].forEach(function(m){ var k=m.split(':'), v=g('c'+k[0]); if(v!==null) f.c[k[1]]=v; }); }
+    else { var m={fTipo:'tipo',fCadenza:'cadenza',fDescrizione:'desc',fImporto:'importo',fDataApertura:'data',fScadenza:'scad',fNota:'nota',fPagato:'pagato'}; for(var id in m){ var v=g(id); if(v!==null) f.s[m[id]]=v; }
+      if(ck('fHasScad')!==null) f.s.hasScad=ck('fHasScad'); if(ck('fBonifico')!==null) f.s.bonifico=ck('fBonifico'); } }
+  function simile(a,b){ var ta=a.split(' ').filter(Boolean), tb=b.split(' ').filter(Boolean); if(!ta.length||!tb.length) return false; var c=ta.length<=tb.length?[ta,tb]:[tb,ta]; return c[0].every(function(t){return c[1].indexOf(t)>=0;}); }
+  function trovaDup(c){
+    var nm=norm((c.nome+' '+c.cognome)), tel=cifre(c.telefono), out=[];
+    clientiBase().forEach(function(k0){ var k=k0, m=[]; if(nm && norm(k.nome)===nm) m.push('stesso nome e cognome'); else if(nm && simile(nm,norm(k.nome))) m.push('nome simile'); if(tel.length>=6 && cifre(k.tel)===tel) m.push('stesso numero di telefono'); if(m.length){ k=cliDett(k0); out.push({kind:'q',ki:k.id,nome:k.nome,tel:k.tel,sospesi:k.sospesi,ult:k.ultimoSollecito,motivi:m}); } });
+    S.voci.forEach(function(v){ var m=[]; if(nm && norm(v.nome)===nm) m.push('stesso nome e cognome'); else if(nm && simile(nm,norm(v.nome))) m.push('nome simile'); if(tel.length>=6 && cifre(v.tel)===tel) m.push('stesso numero di telefono'); if(m.length) out.push({kind:'l',id:v.id,nome:v.nome,tel:v.tel,dove:'già in questa lista ('+STA[v.stato]+')',importo:v.importo,motivi:m}); });
+    return out; }
+function modForm(x){ var e=esc, fin=x.tipo==='finanziamento';
+    return '<div class="inline"><button class="xchiudi" data-act="mod-x" title="Chiudi" aria-label="Chiudi">×</button><strong>✏️ Modifica il sospeso</strong>'+
+      '<div class="row2"><div><label>Nome e cognome</label><input type="text" id="mNome" value="'+e(x.nome)+'"></div><div><label>Telefono</label><input type="tel" id="mTel" value="'+e(x.tel||'')+'"></div></div>'+
+      '<div class="row2"><div><label>Prodotto / cos’era</label><input type="text" id="mNota" value="'+e(x.nota||'')+'"></div><div><label>Dove l’hai trovato (es. quaderno, pagina)</label><input type="text" id="mOrig" value="'+e(x.origine||'')+'"></div></div>'+
+      '<div class="row2"><div><label>Importo (€)</label><input type="number" step="0.01" id="mImp" value="'+x.importo+'"></div><div><label>Già pagato in parte (€)</label><input type="number" step="0.01" id="mPag" value="'+(x.pagato||'')+'"></div></div>'+
+      '<div class="row2"><div><label>Data apertura</label><input type="date" id="mData" value="'+e(x.dataApertura||'')+'"></div><div><label>Scadenza (facoltativa)</label><input type="date" id="mScad" value="'+e(x.scadenza||'')+'"></div></div>'+
+      '<div class="row2"><div><label>Tipo di sospeso</label><select id="mTipo"><option value="dilazione" '+(fin?'':'selected')+'>Dilazione breve</option><option value="finanziamento" '+(fin?'selected':'')+'>Finanziamento a rate</option></select></div><div id="mCadBox" style="'+(fin?'':'display:none')+'"><label>Cadenza rate (giorni)</label><input type="number" min="1" id="mCad" value="'+(x.cadenza||30)+'"></div></div>'+
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="mBon" '+(x.bonifico?'checked':'')+'> 🏦 In attesa di bonifico bancario</label>'+
+      (S.err?'<div class="err">'+e(S.err)+'</div>':'')+
+      '<div class="azioni" style="justify-content:flex-end"><button class="btn secondary" data-act="mod-x">Chiudi</button><button class="btn" data-act="mod-salva" data-id="'+x.id+'">Salva modifiche</button></div></div>'; }
+  function unisciVoci(a,b,nome,tel){ [a,b].forEach(function(z){ z.nome=nome; if(!z.tel&&tel) z.tel=tel; }); }
+  function suggerimenti(){ var L=S.voci.filter(function(y){return y.stato==='lavorazione';}), out=[], tc=function(a,b){ var ca=cifre(a.tel), cb=cifre(b.tel); return ca.length>=6&&cb.length>=6&&ca!==cb; };
+    for(var i=0;i<L.length;i++) for(var j=i+1;j<L.length;j++){ var a=L[i], b=L[j]; if(stessa(a,b)||tc(a,b)||S.ignora[a.id+'|'+b.id]) continue; if(simile(norm(a.nome),norm(b.nome))){ var dup=out.some(function(o){ return (stessa(o.a,a)||o.a.id===a.id)&&(stessa(o.b,b)||o.b.id===b.id) || (stessa(o.a,b)||o.a.id===b.id)&&(stessa(o.b,a)||o.b.id===a.id); }); if(!dup) out.push({a:a,b:b}); } }
+    return out; }
+  function suggHtml(){ var sg=suggerimenti(); if(!sg.length) return ''; var e=esc, pr=function(x){return '<strong>'+e(x.nome)+'</strong>'+(x.tel?' · 📞 '+e(x.tel):'')+' · '+fmtE(x.importo);};
+    return '<div class="sugg"><strong>💡 Potrebbero essere la stessa persona ('+sg.length+')</strong><div class="meta">Nomi incompleti o scritti in modo diverso. Se li raggruppi, finiscono insieme e le chiamate valgono per tutti.</div>'+sg.map(function(p){ return '<div class="dup-row">'+pr(p.a)+'<br>'+pr(p.b)+'<div class="azioni"><button class="btn small" data-act="sugg-unisci" data-a="'+p.a.id+'" data-b="'+p.b.id+'">👥 Sì, raggruppali</button><button class="btn secondary small" data-act="sugg-no" data-a="'+p.a.id+'" data-b="'+p.b.id+'">Sono persone diverse</button></div></div>'; }).join('')+'</div>'; }
+  function grupp(arr){ var vistos={}, h=''; arr.forEach(function(x){ if(vistos[x.id]) return; var sib=[x], q=[x]; vistos[x.id]=1; while(q.length){ var c=q.pop(); arr.forEach(function(y){ if(!vistos[y.id]&&stessa(c,y)){ vistos[y.id]=1; sib.push(y); q.push(y); } }); } vistos[x.id]=0; if(sib.length<2){ h+=card(x); return; } sib.forEach(function(y){vistos[y.id]=1;}); var tot=sib.reduce(function(a,y){return a+y.importo;},0); h+='<div class="gruppo"><div class="gr-tit">👥 '+esc(x.nome)+' · '+sib.length+' sospesi · '+fmtE(tot)+'</div>'+sib.map(card).join('')+'</div>'; }); return h; }
+  function dupHtml(dp){ if(!dp||!dp.length) return ''; var e=esc;
+    return '<div class="dup-warn"><strong>⚠ Attenzione: questa persona è già registrata</strong>'+dp.map(function(m){
+      if(m.kind==='q'){ var tot=m.sospesi.reduce(function(a,z){return a+z.residuo;},0);
+        return '<div class="dup-row"><strong>'+e(m.nome)+'</strong>'+(m.tel?' · 📞 '+e(m.tel):'')+' · <strong>già cliente nei Sospesi veri</strong> ('+m.motivi.join(' e ')+')'+
+          '<ul class="dup-sosp">'+m.sospesi.map(function(z){return '<li>'+e(z.desc)+' · residuo '+fmtE(z.residuo)+' · '+e(z.testo)+'</li>';}).join('')+'</ul>'+
+          '<div class="meta">In tutto '+fmtE(tot)+' ancora da incassare · ultimo sollecito '+fmtD(m.ult)+'</div>'+
+          '<div class="azioni"><button class="btn small" data-act="nf-add-q" data-i="'+m.ki+'">➕ Aggiungilo ai suoi sospesi</button><button class="btn secondary small" data-act="nf-lavora" data-i="'+m.ki+'">📞 Prima lo lavoro: chiamo il cliente</button></div></div>'; }
+      return '<div class="dup-row"><strong>'+e(m.nome)+'</strong>'+(m.tel?' · 📞 '+e(m.tel):'')+' · '+e(m.dove)+' · '+fmtE(m.importo)+' ('+m.motivi.join(' e ')+')'+
+        '<div class="azioni">'+(m.dove.indexOf('lavorazione')>=0?'<button class="btn small" data-act="nf-add-l" data-id="'+m.id+'">➕ Aggiungilo a questa persona (resta in lavorazione)</button>':'')+'<button class="btn secondary small" data-act="vai-voce" data-id="'+m.id+'">Vai a quella voce</button></div></div>'; }).join('')+
+      '<div class="meta" style="margin-top:8px">Se invece è una persona diversa:</div><div class="azioni"><button class="btn secondary small" data-act="nf-comunque">È un’altra persona: crea comunque</button></div></div>'; }
+  function formNuova(){
+    var f=S.nf, c=f.c, d=f.s, e=esc;
+    if(f.step===1) return '<div class="panel"><h2>Nuovo cliente</h2>'+
+      '<div class="row2"><div><label>Nome</label><input type="text" id="cNome" value="'+e(c.nome)+'"></div><div><label>Cognome</label><input type="text" id="cCognome" value="'+e(c.cognome)+'"></div></div>'+
+      '<div class="row2"><div><label>Telefono (facoltativo)</label><input type="tel" id="cTelefono" value="'+e(c.telefono)+'"></div></div>'+
+      '<div style="margin-top:10px"><button class="link" data-act="nf-altri">'+(f.altri?'− Nascondi altri dati':'+ Altri dati (paese, indirizzo, fatturazione, nota)')+'</button></div>'+
+      (f.altri?'<div class="row2" style="margin-top:6px"><div><label>Paese</label><input type="text" id="cPaese" value="'+e(c.paese)+'"></div><div><label>Indirizzo</label><input type="text" id="cIndirizzo" value="'+e(c.indirizzo)+'"></div></div>'+
+        '<div class="row2"><div><label>Fatturazione</label><input type="text" id="cFatturazione" value="'+e(c.fatturazione)+'"></div></div><div class="row2"><div><label>Nota sul cliente</label><input type="text" id="cNote" value="'+e(c.note)+'"></div></div>':'')+
+      '<div id="dupBox">'+dupHtml(f.dup)+'</div>'+
+      (S.err?'<div class="err">'+e(S.err)+'</div>':'')+
+      '<div class="azioni" style="justify-content:flex-end"><button class="btn secondary" data-act="nf-annulla">Annulla</button><button class="btn" data-act="nf-cliente">Crea cliente</button></div></div>';
+    return '<div class="panel"><h2>Nuovo sospeso</h2><div class="meta" style="margin:-4px 0 8px">per <strong>'+e((c.nome+' '+c.cognome).trim())+'</strong></div>'+(f.versoL?'<div class="avviso-ok" style="background:#fdf6e8;border-color:#d9a21b">➕ Verrà aggiunto come <strong>altro sospeso della stessa persona</strong>, in lavorazione: resta raggruppato con quelli che ha già.</div>':'')+(f.verso!=null?'<div class="avviso-ok">➕ Verrà aggiunto <strong>direttamente ai Sospesi veri</strong> di '+e((cliV(f.verso)||{nome:''}).nome)+' (già cliente).</div>':(f.collegato?'<div class="avviso-ok" style="background:#fdf6e8;border-color:#d9a21b">📞 Già cliente nei Sospesi veri: resta in lavorazione, lo chiami prima di decidere.</div>':''))+
+      '<div class="row2"><div><label>Tipo di sospeso</label><select id="fTipo"><option value="dilazione" '+(d.tipo!=='finanziamento'?'selected':'')+'>Dilazione breve (saldo in un\'unica soluzione)</option><option value="finanziamento" '+(d.tipo==='finanziamento'?'selected':'')+'>Finanziamento a rate (pagamenti mensili)</option></select></div></div>'+
+      (d.tipo==='finanziamento'?'<div class="row2"><div><label>Cadenza rate: ogni quanti giorni paga</label><input type="number" min="1" step="1" id="fCadenza" value="'+e(d.cadenza||30)+'"></div></div>':'')+
+      '<div class="row2"><div><label>Prodotto acquistato</label><input type="text" id="fDescrizione" value="'+e(d.desc)+'"></div></div>'+
+      '<div class="row2"><div><label>Importo iniziale</label><input type="number" step="0.01" min="0" id="fImporto" value="'+e(d.importo)+'"></div><div><label>Data apertura</label><input type="date" id="fDataApertura" value="'+e(d.data||oggi())+'"></div></div>'+
+      '<label class="chk-r"><input type="checkbox" id="fHasScad" '+(d.hasScad?'checked':'')+'> Ha una scadenza</label>'+
+      '<label class="chk-r"><input type="checkbox" id="fBonifico" '+(d.bonifico?'checked':'')+'> 🏦 In attesa di bonifico bancario</label>'+
+      (d.hasScad?'<div class="row2"><div><label>Scadenza</label><input type="date" id="fScadenza" value="'+e(d.scad)+'"></div></div>':'')+
+      '<div class="row2"><div><label>Nota sul sospeso</label><input type="text" id="fNota" value="'+e(d.nota)+'"></div></div>'+
+      '<div class="row2"><div><label>Già pagato in parte, € (facoltativo)</label><input type="number" step="0.01" min="0" id="fPagato" value="'+e(d.pagato)+'"></div></div>'+
+      (S.err?'<div class="err">'+e(S.err)+'</div>':'')+
+      '<div class="azioni" style="justify-content:flex-end"><button class="btn secondary" data-act="nf-annulla">Annulla</button><button class="btn" data-act="nf-salva">Salva sospeso</button></div></div>';
+  }
+  function formElenco(){return '<div class="panel"><h2>Incolla un elenco</h2><div class="meta">Una voce per riga: <span class="mono">Nome ; importo ; nota</span> (nota facoltativa). Vanno in lavorazione, da contattare.</div>'+
+    '<textarea id="eTxt" placeholder="Mario Rossi ; 250 ; frigorifero&#10;Anna Verdi ; 80" style="margin-top:8px"></textarea>'+(S.err?'<div class="err">'+esc(S.err)+'</div>':'')+
+    '<div class="azioni"><button class="btn amber" data-act="elenco-ok">Importa</button><button class="btn secondary" data-act="elenco-x">Annulla</button></div></div>';}
+
+  function vfRender(){
+    var l=lista(), ns=Object.keys(S.sel).filter(function(k){return S.sel[k];}).length;
+    if(S.errore){ root.innerHTML=topbarHtml()+sezioniHtml('verifiche')+'<div id="vf"><div class="panel"><h2>Manca la tabella “verifiche”</h2><div class="meta">Esegui una volta lo SQL che ti ho dato (tabella <strong>verifiche</strong>) nell’editor SQL di Supabase, poi ricarica la pagina.</div><div class="err">'+esc(S.errore)+'</div></div></div>'; wireTopbarSettings(); wireSezioni(); return; }
+    root.innerHTML=topbarHtml()+sezioniHtml('verifiche')+'<div id="vf">'+
+      '<div class="passi">'+passo('lavorazione','① Lavorazione','In lavorazione')+passo('sospeso','✓ Fine percorso','Passati ai Sospesi','ok')+passo('stralciato','✗ Fine percorso','Stralciati','no')+'</div>'+
+      '<div class="hint">'+HINT[S.tab]+'</div>'+
+      (S.tab==='stralciato'&&conta('stralciato')?'<div class="chips"><button class="chip '+(S.subS==='tutti'?'on':'')+'" data-act="subS" data-v="tutti">Tutti ('+conta('stralciato')+')</button>'+MOTIVI_STR.filter(function(m){return S.voci.some(function(x){return x.stato==='stralciato'&&x.motivoStr===m;});}).map(function(m){return '<button class="chip '+(S.subS===m?'on':'')+'" data-act="subS" data-v="'+esc(m)+'">'+esc(m)+' ('+S.voci.filter(function(x){return x.stato==='stralciato'&&x.motivoStr===m;}).length+')</button>';}).join('')+'</div>':'')+
+      (S.tab==='lavorazione'?'<div class="legenda"><span>⚪ non ancora chiamato</span><span>🟢 ha risposto: aspetto</span><span>🟡 tempo scaduto: da richiamare</span><span>🔴 non ha risposto</span></div>':'')+
+      '<div class="toolbar"><button class="btn amber" data-act="nuova">+ Nuova voce</button><button class="btn secondary" data-act="elenco">Incolla un elenco</button><span style="flex:1"></span>'+
+        '<input id="cerca" placeholder="Cerca per nome..." value="'+esc(S.q)+'" style="max-width:220px;">'+
+        (S.tab==='stralciato'&&conta('stralciato')?(S.delId==='tutti'?'<span class="meta">Eliminare tutti per sempre?</span><button class="btn danger small" data-act="del-tutti-ok">Sì, elimina tutti</button><button class="btn secondary small" data-act="del-no">Annulla</button>':'<button class="btn danger small" data-act="del-tutti">🗑 Elimina tutti gli stralciati</button>'):'')+'</div>'+
+      (S.nuova&&S.nf?formNuova():'')+(S.elenco?formElenco():'')+
+      (S.tab==='lavorazione'?(function(){ var ur=l.filter(urgente), nu=l.filter(function(x){return !urgente(x);}); var col=function(cl,tit,sub,arr,vuoto){return '<div class="colonna '+cl+'"><h2>'+tit+' <span class="cnt">'+arr.length+'</span></h2><div class="meta" style="margin-bottom:10px">'+sub+'</div>'+(arr.length?grupp(arr):'<div class="vuoto">'+vuoto+'</div>')+'</div>'; };
+        return suggHtml()+'<div class="due">'+col('c-nu','⏳ In attesa','Mai contattati (grigi) oppure hanno risposto e ci fanno sapere (verdi).',nu,'Nessuna voce.')+col('c-ur','📞 Da richiamare','Il tempo concordato è scaduto (gialli) oppure non hanno risposto (rossi).',ur,'Nessuno da richiamare per ora.')+'</div>'; })():(l.length?l.map(card).join(''):'<div class="vuoto">Nessuna voce qui.</div>'))+
+      (S.toast?'<div class="toast" id="toast"><span>'+esc(S.toast)+'</span><button class="link" data-act="annulla-ult">Annulla</button><button class="x2" data-act="toast-x" aria-label="Chiudi">×</button></div>':'')+'</div>';
+    wireTopbarSettings(); wireSezioni();
+    var c=document.getElementById('cerca'); c.oninput=function(){S.q=c.value; var p=c.selectionStart; vfRender(); var n=document.getElementById('cerca'); n.focus(); n.setSelectionRange(p,p);};
+  }
+
+  var onV=function(ev,fn){ root.addEventListener(ev,function(e){ if(state.view==='verifiche') return fn(e); }); };
+  var toastT=null;
+  function fatto(msg,id,prima){ S.undo={id:id,prima:prima,altri:S._altri||[],extra:S._extra||null}; S._altri=null; S._extra=null; var fx=trova(id); if(fx) sync(fx); S.undo.altri.forEach(function(o){ var fy=trova(o.id); if(fy) sync(fy); }); if(!prima && fx) logMov('verifica_creata',fx.clienteId||null,msg,fx.importo,null); S.toast=msg; vfRender(); clearTimeout(toastT); toastT=setTimeout(function(){ S.undo=null; S.toast=''; var t=document.getElementById('toast'); if(t) t.remove(); },9000); }
+  var gv=function(i){var e=document.getElementById(i); return e?e.value:'';};
+  onV('click',async function(e){
+    var t=e.target.closest('[data-act]'); if(!t) return; var a=t.getAttribute('data-act'), v=t.getAttribute('data-v'), id=t.getAttribute('data-id');
+    if(a==='subS'){ S.subS=v; S.exp=null; return vfRender(); }
+    if(a==='sub'){ S.sub=v; S.exp=null; return vfRender(); }
+    if(a==='storia'){ S.storia[id]=!S.storia[id]; return vfRender(); }
+    if(a==='toggle'){ S.exp=(S.exp===id?null:id); S.aperto=null; return vfRender(); }
+    if(a==='vai-voce'){ var vv=trova(id); S.nuova=false; S.nf=null; S.err=''; S.tab=vv.stato; S.sub='tutte'; S.exp=id; S.q=''; vfRender(); var el=document.querySelector('[data-riga="'+id+'"]'); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); } return; }
+    if(a==='sel'){ S.sel[id]=t.checked; return vfRender(); }
+    if(a==='tab'){ S.exp=null; S.subS='tutti'; S.tab=v; S.aperto=null; S.delId=null; S.err=''; return vfRender(); }
+    if(a==='nuova'){ S.nuova=!S.nuova; S.nf=S.nuova?nfVuoto():null; S.elenco=false; S.err=''; return vfRender(); }
+    if(a==='nf-altri'){ leggiNf(); S.nf.altri=!S.nf.altri; return vfRender(); }
+    if(a==='nf-annulla'){ S.nuova=false; S.nf=null; S.err=''; return vfRender(); }
+    if(a==='nf-cliente'||a==='nf-comunque'){ leggiNf(); var f=S.nf; S.err='';
+      if(!f.c.nome.trim()){ S.err='Inserisci il nome del cliente.'; return vfRender(); }
+      if(a==='nf-cliente'){ var dp=trovaDup(f.c); if(dp.length){ f.dup=dp; S.err='Questa persona è già registrata: scegli come procedere nel riquadro giallo.'; return vfRender(); } }
+      f.dup=null; f.verso=null; f.versoL=null; f.collegato=false; f.step=2; return vfRender(); }
+    if(a==='mod'){ S.modId=(S.modId===id?null:id); S.err=''; return vfRender(); }
+    if(a==='mod-x'){ S.modId=null; S.err=''; return vfRender(); }
+    if(a==='mod-salva'){ var mx=trova(id), im2=parseFloat(String(gv('mImp')).replace(',','.')), nm2=gv('mNome').trim(); if(!nm2){ S.err='Il nome non può restare vuoto.'; return vfRender(); } if(!im2||im2<=0){ S.err='Inserisci un importo valido.'; return vfRender(); }
+      var pm=JSON.parse(JSON.stringify(mx)); mx.nome=nm2; mx.tel=gv('mTel').trim(); mx.nota=gv('mNota').trim(); mx.origine=gv('mOrig').trim(); mx.importo=im2; mx.pagato=parseFloat(gv('mPag'))||0; mx.dataApertura=gv('mData'); mx.scadenza=gv('mScad'); mx.tipo=gv('mTipo'); mx.cadenza=mx.tipo==='finanziamento'?(parseInt(gv('mCad'),10)||30):null; var cb=document.getElementById('mBon'); mx.bonifico=cb?cb.checked:false;
+      S.modId=null; S.err=''; S._altri=[]; logMov('verifica_modificata',null,'Voce modificata: '+mx.nome+' · '+fmtE(mx.importo),mx.importo,null); return fatto('Modifiche salvate: '+mx.nome,id,pm); }
+    if(a==='nf-add-g'){ var gx=trova(id); S.nuova=true; S.elenco=false; S.err=''; S.nf=nfVuoto(); S.nf.step=2; S.nf.versoL=id; S.nf.c.nome=gx.nome; S.nf.c.telefono=gx.tel||''; vfRender(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+    if(a==='unisci'){ S.unisciId=(S.unisciId===id?null:id); return vfRender(); }
+    if(a==='unisci-x'){ S.unisciId=null; return vfRender(); }
+    if(a==='unisci-ok'){ var ux=trova(id), uy=trova(gv('uniSel')); if(!uy){ return; } var pa=JSON.parse(JSON.stringify(ux)); S._altri=[]; unisciVoci(ux,uy,uy.nome,uy.tel||ux.tel); S.unisciId=null; S.undo=null; return fatto(ux.nome+': raggruppato con gli altri sospesi della stessa persona',id,pa); }
+    if(a==='sugg-unisci'){ var sa=trova(t.getAttribute('data-a')), sbb=trova(t.getAttribute('data-b')), pa2=JSON.parse(JSON.stringify(sa)), pb2=JSON.parse(JSON.stringify(sbb)), longer=(norm(sa.nome).split(' ').length>=norm(sbb.nome).split(' ').length)?sa:sbb; unisciVoci(sa,sbb,longer.nome,sa.tel||sbb.tel); S._altri=[{id:sbb.id,prima:pb2}]; return fatto(longer.nome+': i due sospesi sono stati raggruppati',sa.id,pa2); }
+    if(a==='sugg-no'){ S.ignora[t.getAttribute('data-a')+'|'+t.getAttribute('data-b')]=1; salvaIgnora(); return vfRender(); }
+    if(a==='apri-cliente'){ var ac=trova(id); if(ac&&ac.clienteId){ state.selectedClienteId=ac.clienteId; state.view='cliente'; return render(); } return; }
+    if(a==='nf-add-l'){ leggiNf(); var fl=S.nf, ex=trova(id); S.err=''; fl.dup=null; fl.step=2; fl.verso=null; fl.collegato=false; fl.versoL=id; fl.c.nome=ex.nome; if(!fl.c.telefono) fl.c.telefono=ex.tel||''; return vfRender(); }
+    if(a==='nf-add-q'||a==='nf-lavora'){ leggiNf(); var fq=S.nf, ci=t.getAttribute('data-i'); S.err=''; fq.dup=null; fq.step=2; if(a==='nf-add-q'){ fq.verso=ci; fq.collegato=false; if(!fq.c.telefono) fq.c.telefono=(cliV(ci)||{}).tel||''; } else { fq.verso=null; fq.collegato=true; } return vfRender(); }
+    if(a==='nf-salva'){ leggiNf(); var g2=S.nf, d2=g2.s, imp=parseFloat(String(d2.importo).replace(',','.')); S.err='';
+      if(!imp||imp<=0){ S.err='Inserisci un importo valido.'; return vfRender(); }
+      if(d2.hasScad && !d2.scad){ S.err='Inserisci una scadenza, o disattiva l\'opzione.'; return vfRender(); }
+      var nomeC=(g2.c.nome+' '+g2.c.cognome).trim(); if(g2.versoL&&trova(g2.versoL)) nomeC=trova(g2.versoL).nome;
+      if(g2.verso!=null){ var K=cliV(g2.verso); if(!K){ S.err='Cliente non trovato.'; return vfRender(); }
+        var rv=await creaSospesoReale(K.id,{descrizione:d2.desc.trim(),tipo:d2.tipo,dataApertura:d2.data,scadenza:d2.hasScad?d2.scad:null,importo:imp,bonifico:d2.bonifico,cadenza:parseInt(d2.cadenza,10)||30},(d2.nota.trim()?d2.nota.trim()+' · ':'')+'Aggiunto da “Da verificare”');
+        if(rv.error){ S.err=rv.error; return vfRender(); }
+        var nvq=V(K.nome,K.tel,imp,d2.nota.trim(),d2.desc.trim(),'sospeso',{dataApertura:d2.data,tipo:d2.tipo,scadenza:d2.hasScad?d2.scad:'',pagato:parseFloat(d2.pagato)||0,clienteId:K.id,sospesoId:rv.id,storia:[{data:oggi(),chi:currentName(),testo:'Aggiunto ai sospesi di un cliente già esistente.'}],esito:{data:oggi(),chi:currentName(),testo:'Aggiunto ai Sospesi veri: '+fmtE(imp)}});
+        S.voci.unshift(nvq); S.nuova=false; S.nf=null; S.tab='sospeso'; S._extra=rv.undo; return fatto('Aggiunto ai sospesi di '+K.nome,nvq.id,null); }
+      var ereditato={}; if(g2.versoL){ var E=trova(g2.versoL); if(E){ ereditato={motivo:E.motivo,ricontatto:E.ricontatto,storia:JSON.parse(JSON.stringify(E.storia))}; if(!g2.c.telefono.trim()) g2.c.telefono=E.tel||''; } }
+      S.voci.unshift(V(nomeC,g2.c.telefono.trim(),imp,d2.nota.trim(),d2.desc.trim(),'lavorazione',{dataApertura:d2.data,tipo:d2.tipo,cadenza:d2.tipo==='finanziamento'?(parseInt(d2.cadenza,10)||30):null,scadenza:d2.hasScad?d2.scad:'',bonifico:d2.bonifico,pagato:parseFloat(d2.pagato)||0}));
+      for(var kk in ereditato) S.voci[0][kk]=ereditato[kk];
+      S.nuova=false; S.nf=null; S.tab='lavorazione'; S.sub='tutte'; return fatto(g2.versoL?nomeC+': aggiunto come altro sospeso della stessa persona (in lavorazione)':nomeC+' è stato aggiunto in lavorazione (da contattare)',S.voci[0].id,null); }
+    if(a==='elenco'){ S.elenco=!S.elenco; S.nuova=false; S.nf=null; S.err=''; return vfRender(); }
+    if(a==='elenco-x'){ S.elenco=false; S.err=''; return vfRender(); }
+    if(a==='elenco-ok'){ var n=0; gv('eTxt').split('\n').forEach(function(r){ var p=r.split(';').map(function(z){return z.trim();}), im=parseFloat((p[1]||'').replace(',','.')); if(!p[0]||!im) return; var nv=V(p[0],'',im,'Elenco importato',p[2]||'','lavorazione'); S.voci.unshift(nv); sync(nv); n++; });
+      if(n) logMov('verifica_creata',null,'Importate '+n+' voci da elenco',null,null);
+      if(!n){ S.err='Nessuna riga valida. Formato: Nome ; importo ; nota'; return vfRender(); } S.elenco=false; S.err=''; S.tab='lavorazione'; return vfRender(); }
+    if(a==='sel-tutte'){ lista().forEach(function(x){S.sel[x.id]=true;}); return vfRender(); }
+    if(a==='vai'){ S.voci.forEach(function(x){ if(S.sel[x.id]&&x.stato==='raccolta') x.stato='lavorazione'; }); S.sel={}; S.tab='lavorazione'; return vfRender(); }
+    if(a==='ric'){ document.getElementById('pRic').value=(v==='0'?'':piu(+v)); return; }
+    if(a==='ric2'){ document.getElementById('rcData').value=(v==='0'?'':piu(+v)); return; }
+    if(a==='ric-salva'){ var rx=trova(id); rx.ricontatto=gv('rcData'); sync(rx); S.toast='Promemoria aggiornato per '+rx.nome+(rx.ricontatto?': '+fmtD(rx.ricontatto):': nessuna data'); S.undo=null; vfRender(); clearTimeout(toastT); toastT=setTimeout(function(){ S.toast=''; var t=document.getElementById('toast'); if(t) t.remove(); },5000); return; }
+    if(a==='scad'){ document.getElementById('pScad').value = (v==='0'?'':piu(+v)); return; }
+    if(a==='apri'){ S.aperto=(S.aperto===id?null:id); S.scelta=null; S.nota=''; S.err=''; return vfRender(); }
+    if(a==='scegli'){ S.nota=gv('pNota'); S.scelta=v||null; S.err=''; return vfRender(); }
+    if(a==='chiudi'){ S.aperto=null; S.scelta=null; S.nota=''; S.err=''; return vfRender(); }
+    if(a==='oggi'){ var ox=trova(id); ox.oggi=!ox.oggi; sync(ox); return vfRender(); }
+    if(a==='indietro'){ trova(id).stato='raccolta'; trova(id).motivo=''; return vfRender(); }
+    if(a==='riapri'){ var y=trova(id); y.stato='lavorazione'; y.esito=null; y.motivoStr=undefined; sync(y); logMov('verifica_modificata',null,'Rimessa in lavorazione: '+y.nome,y.importo,null); S.tab='lavorazione'; return vfRender(); }
+    if(a==='esito'||a==='nonrisp'){ var x=trova(id), isNr=(a==='nonrisp'||v==='nr'), nota=(a==='esito'?gv('pNota').trim():''), prima=JSON.parse(JSON.stringify(x)), msg;
+      if(a==='esito' && v==='sospeso'){ var im=parseFloat(gv('pImp')); if(!im||im<=0){ S.err='Inserisci l’importo.'; return vfRender(); }
+        if(t.disabled) return; t.disabled=true;
+        var tp=gv('pTipo'), sc=gv('pScad');
+        var rc=await trovaOCreaCliente(x); if(rc.error){ S.err=rc.error; return vfRender(); }
+        var notaS=[x.origine?('Da verificare: '+x.origine):'Da verificare', x.pagato?('già pagato in passato '+fmtE(x.pagato)):'', x.nota&&false?'':''].filter(Boolean).join(' · ');
+        var rs=await creaSospesoReale(rc.id,{descrizione:x.nota,tipo:tp,dataApertura:x.dataApertura,scadenza:sc||null,importo:im,bonifico:x.bonifico,cadenza:x.cadenza},notaS);
+        if(rs.error){ S.err=rs.error; return vfRender(); }
+        x.storia.push({data:oggi(),chi:currentName(),testo:nota||'Deve ancora pagare.'}); x.importo=im; x.stato='sospeso'; x.motivo=''; x.ricontatto=''; x.tipo=tp; x.scadenza=sc; x.clienteId=rc.id; x.sospesoId=rs.id;
+        x.esito={data:oggi(),chi:currentName(),testo:'Passato ai Sospesi: '+fmtE(im)+' ('+(tp==='finanziamento'?'finanziamento':'dilazione')+')'+(x.scadenza?' · scadenza '+fmtD(x.scadenza):'')};
+        S._extra=async function(){ await rs.undo(); if(rc.creato){ await sb.from('clienti').delete().eq('id',rc.id); state.clienti=state.clienti.filter(function(c){return c.id!==rc.id;}); } };
+        msg=x.nome+' è passato ai Sospesi veri'; }
+      else if(a==='esito' && v==='stralciato'){ var rm=document.querySelector('input[name=pMot]:checked'); if(!rm){ S.err='Scegli il motivo dello stralcio.'; return vfRender(); }
+        var mot=rm.value; x.storia.push({data:oggi(),chi:currentName(),testo:nota||('Stralciato: '+mot.toLowerCase()+'.')}); x.stato='stralciato'; x.motivo=''; x.ricontatto=''; x.motivoStr=mot; x.esito={data:oggi(),chi:currentName(),testo:'Stralciato: '+mot.toLowerCase()}; msg=x.nome+' è stato stralciato ('+mot.toLowerCase()+')'; }
+      else if(isNr){ x.storia.push({data:oggi(),chi:currentName(),tipo:'nr',testo:nota||'Non ha risposto.'}); x.motivo='nr'; x.ricontatto=(a==='esito'?gv('pRic'):''); msg=x.nome+': non ha risposto. Resta in lavorazione, in rosso'+(x.ricontatto?' · riprovare il '+fmtD(x.ricontatto):''); }
+      else { x.storia.push({data:oggi(),chi:currentName(),testo:nota||'Ha risposto: ci fa sapere.'}); x.motivo='risposto'; x.ricontatto=gv('pRic'); msg=x.nome+' ha risposto, ci fa sapere: resta in lavorazione'+(x.ricontatto?' (tra '+(-giorniDa(x.ricontatto))+' gg tocca di nuovo a noi)':''); }
+      logMov(x.stato==='sospeso'?'verifica_passata':(x.stato==='stralciato'?'verifica_stralciata':'verifica_chiamata'),x.clienteId||null,msg,x.importo,null);
+      var altri=[]; if(!(a==='esito'&&(v==='sospeso'||v==='stralciato'))){ fratelli(prima).forEach(function(y){ altri.push({id:y.id,prima:JSON.parse(JSON.stringify(y))}); y.storia=JSON.parse(JSON.stringify(x.storia)); y.motivo=x.motivo; y.ricontatto=x.ricontatto; }); if(altri.length) msg+=' · vale anche per gli altri '+altri.length+(altri.length===1?' sospeso':' sospesi')+' di questa persona'; }
+      S._altri=altri; S.aperto=null; S.scelta=null; S.nota=''; S.err=''; return fatto(msg,id,prima); }
+    if(a==='stralcia-nr'){ var z=trova(id), pz=JSON.parse(JSON.stringify(z)), tz=tentativi(z); z.storia.push({data:oggi(),chi:currentName(),testo:'Stralciato: non rintracciabile dopo '+tz+' tentativi.'}); z.stato='stralciato'; z.motivo=''; z.motivoStr='Non rintracciabile'; z.ricontatto=''; z.esito={data:oggi(),chi:currentName(),testo:'Non rintracciabile dopo '+tz+' tentativi'}; logMov('verifica_stralciata',null,z.nome+' stralciato (non rintracciabile dopo '+tz+' tentativi)',z.importo,null); return fatto(z.nome+' è stato stralciato (non rintracciabile)',id,pz); }
+    if(a==='annulla-ult'){ var U=S.undo; if(U){ S.undo=null; var k=S.voci.findIndex(function(z){return z.id===U.id;}); if(k>=0){ if(U.prima){ S.voci[k]=U.prima; S.tab=U.prima.stato; sync(U.prima); } else { var gone=S.voci.splice(k,1)[0]; await sb.from('verifiche').delete().eq('id',gone.id); } }
+        (U.altri||[]).forEach(function(o){ var j=S.voci.findIndex(function(z){return z.id===o.id;}); if(j>=0){ S.voci[j]=o.prima; sync(o.prima); } }); if(U.extra) await U.extra(); logMov('verifica_annullata',null,'Ultima azione annullata'+(k>=0?': '+(U.prima?U.prima.nome:'nuova voce'):''),null,null); } S.toast=''; return vfRender(); }
+    if(a==='toast-x'){ S.undo=null; S.toast=''; return vfRender(); }
+    if(a==='del'){ S.delId=id; return vfRender(); }
+    if(a==='del-no'){ S.delId=null; return vfRender(); }
+    if(a==='del-ok'){ var dx=trova(id); if(dx){ await sb.from('verifiche').delete().eq('id',id); logMov('verifica_eliminata',null,'Eliminata per sempre (stralciata): '+dx.nome+' · '+fmtE(dx.importo)+(dx.motivoStr?' · '+dx.motivoStr:''),dx.importo,null); } S.voci=S.voci.filter(function(x){return x.id!==id;}); S.delId=null; return vfRender(); }
+    if(a==='del-tutti'){ S.delId='tutti'; return vfRender(); }
+    if(a==='del-tutti-ok'){ var nd=S.voci.filter(function(x){return x.stato==='stralciato';}).length; await sb.from('verifiche').delete().eq('stato','stralciato'); logMov('verifica_eliminata',null,'Eliminate per sempre tutte le voci stralciate ('+nd+')',null,null); S.voci=S.voci.filter(function(x){return x.stato!=='stralciato';}); S.delId=null; return vfRender(); }
+  });
+  onV('input',function(e){ var id=e.target.id; if(S.nf&&S.nf.step===1&&(id==='cNome'||id==='cCognome'||id==='cTelefono')){ leggiNf(); S.nf.dup=trovaDup(S.nf.c); var b=document.getElementById('dupBox'); if(b) b.innerHTML=dupHtml(S.nf.dup); } });
+  onV('change',function(e){ var id=e.target.id; if(id==='mTipo'){ var cbx=document.getElementById('mCadBox'); if(cbx) cbx.style.display=e.target.value==='finanziamento'?'':'none'; } if(S.nf && S.nf.step===2 && (id==='fTipo'||id==='fHasScad')){ leggiNf(); vfRender(); } });
+  document.addEventListener('keydown',function(e){
+    if(state.view!=='verifiche') return;
+    var tg=(e.target.tagName||'').toLowerCase(), inCampo=(tg==='input'||tg==='textarea'||tg==='select');
+    if(e.key==='Escape'){ if(S.aperto){ S.aperto=null; S.err=''; vfRender(); } else if(S.exp){ S.exp=null; vfRender(); } return; }
+    if((e.key==='ArrowDown'||e.key==='ArrowUp') && !inCampo && S.exp){
+      var l=lista(), i=l.findIndex(function(x){return x.id===S.exp;}), n=i+(e.key==='ArrowDown'?1:-1);
+      if(n>=0 && n<l.length){ e.preventDefault(); S.exp=l[n].id; S.aperto=null; vfRender(); var el=document.querySelector('[data-riga="'+S.exp+'"]'); if(el) el.scrollIntoView({block:'nearest'}); }
+    }
+  });
+  return {render:vfRender,carica:carica,urgenti:urgenti};
+})();
+
+
   // ---------- pagina movimenti ----------
-  var MOV_LABEL = { cliente_creato:'Cliente creato', cliente_modificato:'Cliente modificato', cliente_eliminato:'Cliente eliminato', sospeso_creato:'Sospeso creato', sospeso_modificato:'Sospeso modificato', sospeso_eliminato:'Sospeso eliminato', pagamento:'Pagamento', pagamento_modificato:'Pagamento modificato', pagamento_eliminato:'Pagamento eliminato', sollecito:'Sollecito', sollecito_eliminato:'Sollecito eliminato', ripristino:'Ripristino' };
+  var MOV_LABEL = { cliente_creato:'Cliente creato', cliente_modificato:'Cliente modificato', cliente_eliminato:'Cliente eliminato', sospeso_creato:'Sospeso creato', sospeso_modificato:'Sospeso modificato', sospeso_eliminato:'Sospeso eliminato', pagamento:'Pagamento', pagamento_modificato:'Pagamento modificato', pagamento_eliminato:'Pagamento eliminato', sollecito:'Sollecito', sollecito_eliminato:'Sollecito eliminato', ripristino:'Ripristino', data_concordata:'Data concordata', data_concordata_rimossa:'Data concordata rimossa', assegno_creato:'Assegno registrato', assegno_modificato:'Assegno modificato', assegno_versato:'Assegno versato', assegno_eliminato:'Assegno eliminato', verifica_creata:'Da verificare: nuova voce', verifica_chiamata:'Da verificare: chiamata', verifica_passata:'Da verificare: passata ai Sospesi', verifica_stralciata:'Da verificare: stralciata', verifica_modificata:'Da verificare: modifica', verifica_eliminata:'Da verificare: eliminata', verifica_annullata:'Da verificare: annullata' };
   var movState = { data:'', rows:[], msg:'' };
   function localISO(d){ var m=d.getMonth()+1, g=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(g<10?'0':'')+g; }
   function spostaGiorno(iso,delta){ var p=iso.split('-'); var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2])+delta); return localISO(d); }
@@ -1225,6 +2017,8 @@
       e=(await sb.from('pagamenti').insert(d.row)).error;
     } else if(m.tipo==='sollecito_eliminato'){
       e=(await sb.from('solleciti').insert(d.row)).error;
+    } else if(m.tipo==='assegno_eliminato'){
+      e=(await sb.from('assegni').insert(d.row)).error;
     } else if(m.tipo==='sospeso_eliminato'){
       var row=Object.assign({},d.row); var pags=row.pagamenti||[]; delete row.pagamenti;
       e=(await sb.from('sospesi').insert(row)).error;
@@ -1251,7 +2045,7 @@
   function renderImpostazioni(){
     if(!isAdmin()){ state.view='clienti'; return render(); }
     root.innerHTML = topbarHtml()+
-      '<div class="back-link" id="backToList">&larr; Torna all\'elenco</div>'+
+      '<div class="back-link" id="backToList">&larr; Torna all\'elenco</div>'+pannelloVisibilitaAssegni()+
       '<div class="panel"><h2>Impostazioni \u2014 soglie di ritardo</h2>'+
       '<div class="field-row"><div class="field"><label class="field-label">Dilazioni \u2014 giorni per giallo</label><input type="number" min="0" id="stDilMid" value="'+settings.dilazioneMidGiorni+'"></div>'+
       '<div class="field"><label class="field-label">Dilazioni \u2014 giorni per rosso</label><input type="number" min="1" id="stDilLate" value="'+settings.dilazioneLateGiorni+'"></div></div>'+
@@ -1259,7 +2053,7 @@
       '<div class="field"><label class="field-label">Finanziamenti \u2014 giorni per rosso</label><input type="number" min="1" id="stFinLate" value="'+settings.finanziamentoLateGiorni+'"></div></div>'+
       (state.authError?'<div class="error-msg">'+state.authError+'</div>':'')+
       '<div class="panel-actions"><button class="btn" id="btnSalvaImpostazioni">Salva impostazioni</button></div></div>';
-    wireTopbarSettings();
+    wireTopbarSettings(); wireVisibilitaAssegni(renderImpostazioni);
     document.getElementById('backToList').onclick=function(){ state.view='clienti'; render(); };
     document.getElementById('btnSalvaImpostazioni').onclick=async function(){
       var dilMid=Number(document.getElementById('stDilMid').value);
