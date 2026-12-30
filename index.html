@@ -63,6 +63,12 @@
   .stamp{display:inline-block; font-family:'Courier New',monospace; font-size:11px; font-weight:bold; letter-spacing:.1em; padding:4px 10px; border:2px solid currentColor; border-radius:3px; transform:rotate(-4deg);}
   .ledger-sheet{display:flex; flex-direction:column; gap:6px;}
   .empty-state{color:var(--ink-soft); font-size:14px; padding:30px 0; text-align:center;}
+  .riga-wrap{position:relative;}
+  .pin-chiama{position:absolute; z-index:2; top:50%; left:-13px; transform:translateY(-50%); width:26px; height:26px; border-radius:50%; border:1px solid var(--paper-line); background:#fffdf7; font-size:12px; line-height:1; padding:0; cursor:pointer; opacity:.5; filter:grayscale(1);}
+  .pin-chiama:hover{opacity:1; filter:none;}
+  .pin-chiama.on{opacity:1; filter:none; background:var(--amber2); border-color:var(--amber2); box-shadow:0 0 0 3px rgba(185,115,29,.25);}
+  .riga-wrap.da-chiamare .row-btn{border-left-color:var(--amber2);}
+  .tag-chiama{display:inline-block; margin-left:6px; font-size:11px; padding:1px 7px; border-radius:10px; background:var(--amber2); color:#fffdf7; font-family:'Courier New',monospace; vertical-align:middle;}
   .row-btn{position:relative; overflow:hidden; display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; text-align:left; background:#fffdf7; border:1px solid var(--paper-line); border-left:4px solid var(--gold); padding:12px 14px; border-radius:3px; cursor:pointer;}
   .row-btn:hover{background:#f7f2e6;}
   /* ---- sezione Da verificare ---- */
@@ -230,6 +236,9 @@
   .dash-box .meta-line{display:block;}
   .dash-box.cliccabile:hover{background:#f7f2e6;}
   .ass-count{display:inline-block; min-width:16px; padding:0 5px; border-radius:9px; background:var(--red); color:#fff; font-size:11px; text-align:center;}
+  .ass-insoluti{border-left:5px solid var(--red); background:#fff6f3;}
+  .ins-row.ins-ric{background:rgba(180,40,30,.07);}
+  .ins-panel{margin-top:10px; padding:10px; border:1px dashed var(--red); border-radius:4px; background:#fffdf7;}
   .ass-row{display:grid; grid-template-columns:150px 1fr 110px auto; gap:12px; align-items:center; padding:10px 0; border-top:1px dotted var(--paper-line);}
   .ass-day{font-weight:bold; margin-bottom:3px;}
   .ass-amt{text-align:right; font-weight:bold;}
@@ -387,7 +396,7 @@
   }
 
   // ---------- mappatura righe database <-> oggetti app ----------
-  function mapCliente(r){ return { id:r.id, nome:r.nome||'', cognome:r.cognome||'', telefono:r.telefono||'', paese:r.paese||'', indirizzo:r.indirizzo||'', fatturazione:r.fatturazione||'', note:r.note||'', creatoDa:r.creato_da||'', createdAt:r.created_at }; }
+  function mapCliente(r){ return { id:r.id, nome:r.nome||'', cognome:r.cognome||'', telefono:r.telefono||'', paese:r.paese||'', indirizzo:r.indirizzo||'', fatturazione:r.fatturazione||'', note:r.note||'', creatoDa:r.creato_da||'', createdAt:r.created_at, daChiamare:!!r.da_chiamare }; }
   function assegniAccessibili(){ return isAdmin() || state.assegniVisibili; }
   async function cambiaVisibilitaAssegni(){
     var nuovo=!state.assegniVisibili;
@@ -412,8 +421,10 @@
     if(c) c.onclick=function(){ state.view='clienti'; state.assegnoForm=null; render(); };
     if(v) v.onclick=function(){ state.view='verifiche'; state.assegnoForm=null; render(); };
   }
-  function mapAssegno(r){ return { id:r.id, clienteId:r.cliente_id||null, nome:r.cliente_nome||'', importo:Number(r.importo)||0, data:r.data_versamento, numero:r.numero||'', banca:r.banca||'', sospesoId:r.sospeso_id||null, stato:r.stato||'da_versare', dataVersato:r.data_versato||null, nota:r.nota||'', creatoDa:r.creato_da||'' }; }
-  function rawAssegno(a){ return { id:a.id, cliente_id:a.clienteId, cliente_nome:a.nome, importo:a.importo, data_versamento:a.data, numero:a.numero, banca:a.banca, sospeso_id:a.sospesoId, stato:a.stato, data_versato:a.dataVersato, nota:a.nota, creato_da:a.creatoDa }; }
+  function mapAssegno(r){ return { id:r.id, clienteId:r.cliente_id||null, nome:r.cliente_nome||'', importo:Number(r.importo)||0, data:r.data_versamento, numero:r.numero||'', banca:r.banca||'', sospesoId:r.sospeso_id||null, stato:r.stato||'da_versare', dataVersato:r.data_versato||null, nota:r.nota||'', creatoDa:r.creato_da||'', telefono:r.telefono||'', insolutoData:r.insoluto_data||null, motivoInsoluto:r.insoluto_motivo||'', ricontatto:r.ricontatto||null, storia:Array.isArray(r.insoluto_storia)?r.insoluto_storia:[], esitoFinale:r.insoluto_esito||'' }; }
+  function rawAssegno(a){ return { id:a.id, cliente_id:a.clienteId, cliente_nome:a.nome, importo:a.importo, data_versamento:a.data, numero:a.numero, banca:a.banca, sospeso_id:a.sospesoId, stato:a.stato, data_versato:a.dataVersato, nota:a.nota, creato_da:a.creatoDa, telefono:a.telefono||'', insoluto_data:a.insolutoData, insoluto_motivo:a.motivoInsoluto||'', ricontatto:a.ricontatto, insoluto_storia:a.storia||[], insoluto_esito:a.esitoFinale||'' }; }
+  function telAssegno(a){ if(a.telefono) return a.telefono; var c=a.clienteId?clienteDi(a.clienteId):null; return c?(c.telefono||''):''; }
+  function telAssegnoHtml(a){ var t=telAssegno(a); return t?'\ud83d\udcde <a href="tel:'+escapeHtml(t.replace(/\s+/g,''))+'" style="color:inherit;">'+escapeHtml(t)+'</a>':''; }
   function nomeAssegno(a){ var c=a.clienteId?state.clienti.find(function(x){return x.id===a.clienteId;}):null; return c?nomeCompleto(c):(a.nome||'(senza nome)'); }
   function statoAssegno(a){
     if(a.stato!=='da_versare') return null;
@@ -424,7 +435,8 @@
     if(g>=-3) return {livello:'mid', testo:'da versare tra '+(-g)+' gg', g:g};
     return {livello:'ok', testo:'tra '+(-g)+' gg', g:g};
   }
-  function assegniUrgenti(){ return state.assegni.filter(function(a){ return a.stato==='da_versare' && (!a.data || giorniDa(a.data)>=-3); }); }
+  function insolutiDaRichiamare(){ return state.assegni.filter(function(a){ return a.stato==='insoluto' && (!a.ricontatto || a.ricontatto<=todayISO()); }); }
+  function assegniUrgenti(){ return state.assegni.filter(function(a){ return a.stato==='da_versare' && (!a.data || giorniDa(a.data)>=-3); }).concat(insolutiDaRichiamare()); }
   function mapPagamento(r){ return { id:r.id, importo:Number(r.importo), data:r.data, metodo:r.metodo||'' }; }
   function mapSospeso(r){ return { id:r.id, clienteId:r.cliente_id, descrizione:r.descrizione||'', nota:r.nota||'', tipo:r.tipo||'dilazione', dataApertura:r.data_apertura, scadenza:r.scadenza, importoIniziale:Number(r.importo_iniziale), bonifico:!!r.bonifico, cadenza:r.cadenza_giorni||null, promessa:r.promessa_data||null, creatoDa:r.creato_da||'', pagamenti:(r.pagamenti||[]).map(mapPagamento) }; }
   function mapSollecito(r){ return { id:r.id, clienteId:r.cliente_id, data:r.data, tipo:r.tipo, esito:r.esito, nota:r.nota||'' }; }
@@ -688,9 +700,9 @@
     var infoLine = info.length ? '<div class="meta-line">'+escapeHtml(info.join(' \u00b7 '))+'</div>' : '';
     var sol = ultimoSollecitoDettaglio(x.c.id);
     var solLine = '<div class="meta-line">'+(sol?'\ud83d\udd14 ultimo sollecito '+giorniDa(sol.data)+' gg fa \u00b7 '+ESITI_SOLLECITO[sol.esito]:'\ud83d\udd14 nessun sollecito registrato')+'</div>';
-    return '<div class="riga-wrap" data-wrap="'+x.c.id+'"><button class="row-btn" data-riga="'+x.c.id+'" aria-expanded="'+(state.expandedClienteId===x.c.id?'true':'false')+'">'+
+    return '<div class="riga-wrap'+(x.c.daChiamare?' da-chiamare':'')+'" data-wrap="'+x.c.id+'"><button class="pin-chiama'+(x.c.daChiamare?' on':'')+'" data-pin="'+x.c.id+'" title="'+(x.c.daChiamare?'Da chiamare: clicca per togliere':'Segna come da chiamare')+'" aria-label="Da chiamare">\ud83d\udcde</button><button class="row-btn" data-riga="'+x.c.id+'" aria-expanded="'+(state.expandedClienteId===x.c.id?'true':'false')+'">'+
       (haBonifico ? '<span class="corner-bonifico" title="Bonifico bancario da verificare"></span><span class="corner-bonifico-icon">\ud83c\udfe6</span>' : '')+
-      '<div><span class="row-nome">'+escapeHtml(nomeCompleto(x.c))+'</span>'+infoLine+solLine+'</div>'+
+      '<div><span class="row-nome">'+escapeHtml(nomeCompleto(x.c))+'</span>'+(x.c.daChiamare?' <span class="tag-chiama">da chiamare</span>':'')+infoLine+solLine+'</div>'+
       '<div class="row-side">'+tipiPills+dueBadge+
         '<span class="mono row-amt '+(saldato?'text-green':'text-red')+'">'+fmtEUR(x.saldo)+'</span>'+
         '<span class="stamp '+(saldato?'text-green':'text-red')+'">'+(saldato?'SALDATO':'APERTO')+'</span>'+
@@ -737,7 +749,14 @@
         '<button class="btn small" data-apri="'+c.id+'" style="margin-left:auto;">Apri scheda completa</button></div>'+
     '</div>';
   }
+  function compareConPin(a,b){ var d=(b.c.daChiamare?1:0)-(a.c.daChiamare?1:0); return d||compareClienti(a,b); }
+  async function togliPin(cl){ if(!cl||!cl.daChiamare) return; var r=await sb.from('clienti').update({da_chiamare:false}).eq('id',cl.id); if(!r.error) cl.daChiamare=false; }
   function wireRighe(){
+    document.querySelectorAll('[data-pin]').forEach(function(p){ p.onclick=async function(e){ e.stopPropagation();
+      var cl=state.clienti.find(function(c){return c.id===p.getAttribute('data-pin');}); if(!cl) return;
+      var nuovo=!cl.daChiamare; var r=await sb.from('clienti').update({da_chiamare:nuovo}).eq('id',cl.id);
+      if(r.error){ alert('Non sono riuscito a salvarlo: '+r.error.message+'\n\nHai eseguito lo SQL aggiornato su Supabase?'); return; }
+      cl.daChiamare=nuovo; renderClienti(); }; });
     document.querySelectorAll('[data-riga]').forEach(function(b){
       b.onclick=function(){
         var id=b.getAttribute('data-riga');
@@ -788,7 +807,7 @@
         '<div class="dash-box warn"><span class="label">Totale sospeso</span><span class="mono value">'+fmtEUR(totale)+'</span></div>'+
         '<div class="dash-box"><span class="label">Clienti con saldo aperto</span><span class="mono value">'+apertiInfo.length+'</span></div>'+
         '<div class="dash-box '+(inRitardo.length?'warn':'ok')+'"><span class="label">In ritardo</span><span class="mono value">'+inRitardo.length+'</span></div>'+
-        (assegniAccessibili()?'<div class="dash-box cliccabile '+(asU.length?'warn':'')+'" id="assBanner"><span class="label">\ud83e\uddfe Assegni da versare</span><span class="mono value">'+asDv.length+'</span><span class="meta-line">'+(asU.length?asU.length+' in scadenza \u00b7 ':'')+fmtEUR(asDv.reduce(function(x,a){return x+a.importo;},0))+'</span></div>':'')+
+        (assegniAccessibili()?'<div class="dash-box cliccabile '+(asU.length?'warn':'')+'" id="assBanner"><span class="label">\ud83e\uddfe Assegni da versare</span><span class="mono value">'+asDv.length+'</span><span class="meta-line">'+(asU.length?asU.length+' da seguire \u00b7 ':'')+(state.assegni.some(function(a){return a.stato==='insoluto';})?'\u26a0 '+state.assegni.filter(function(a){return a.stato==='insoluto';}).length+' insoluti \u00b7 ':'')+fmtEUR(asDv.reduce(function(x,a){return x+a.importo;},0))+'</span></div>':'')+
       '</div>'+
       (false && inRitardo.length ?
         '<div class="overdue-panel"><div class="overdue-panel-head" id="overdueToggle"><h3>Clienti in ritardo ('+inRitardo.length+')</h3><span>'+(state.overduePanelOpen?'\u25b4':'\u25be')+'</span></div>'+
@@ -811,8 +830,8 @@
       '<div class="toolbar" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px;">'+
         '<input type="text" style="max-width:240px;" id="search" placeholder="Cerca cliente..." value="'+escapeHtml(state.search)+'">'+
         '<div style="display:flex; gap:4px; background:#e5ddc7; padding:3px; border-radius:4px;">'+
-          ['tutti','aperti','ritardo','bonifico','saldati'].map(function(f){
-            var lbl = f==='tutti'?'Tutti':f==='aperti'?'Aperti':f==='ritardo'?'In ritardo':f==='bonifico'?'\ud83c\udfe6 Bonifici':'Saldati';
+          ['tutti','aperti','ritardo','dachiamare','bonifico','saldati'].map(function(f){
+            var lbl = f==='dachiamare'?'\ud83d\udcde Da chiamare'+(state.clienti.filter(function(c){return c.daChiamare;}).length?' ('+state.clienti.filter(function(c){return c.daChiamare;}).length+')':''):f==='tutti'?'Tutti':f==='aperti'?'Aperti':f==='ritardo'?'In ritardo':f==='bonifico'?'\ud83c\udfe6 Bonifici':'Saldati';
             return '<button data-filter="'+f+'" style="font-family:Courier New,monospace; font-size:12px; border:none; background:'+(state.filter===f?'#fffdf7':'transparent')+'; padding:6px 12px; border-radius:3px; cursor:pointer; color:'+(state.filter===f?'var(--ink)':'var(--ink-soft)')+';">'+lbl+'</button>';
           }).join('')+
         '</div>'+
@@ -887,13 +906,14 @@
         if(state.filter==='aperti') return x.saldo>0;
         if(state.filter==='saldati') return x.saldo<=0;
         if(state.filter==='ritardo'){ var st=statoClienteAggregato(x.c.id); return st && st.livello==='late'; }
+        if(state.filter==='dachiamare') return !!x.c.daChiamare;
         if(state.filter==='bonifico') return haBonificoAtteso(x.c.id);
         return true;
       });
 
     if(state.viewMode==='per-tipo'){
-      var dilaz = base.filter(function(x){return tipiClienteAperti(x.c.id).dilazione;}).sort(compareClienti);
-      var finan = base.filter(function(x){return tipiClienteAperti(x.c.id).finanziamento;}).sort(compareClienti);
+      var dilaz = base.filter(function(x){return tipiClienteAperti(x.c.id).dilazione;}).sort(compareConPin);
+      var finan = base.filter(function(x){return tipiClienteAperti(x.c.id).finanziamento;}).sort(compareConPin);
       el.innerHTML = '<div class="sospeso-columns">'+
         '<div class="sospeso-section"><div class="sospeso-section-head"><h3>Dilazioni brevi ('+dilaz.length+')</h3></div>'+(dilaz.length?dilaz.map(renderRigaCliente).join(''):'<div class="sospeso-section-empty">Nessun cliente con dilazioni brevi aperte</div>')+'</div>'+
         '<div class="sospeso-section"><div class="sospeso-section-head"><h3>Finanziamenti a rate ('+finan.length+')</h3></div>'+(finan.length?finan.map(renderRigaCliente).join(''):'<div class="sospeso-section-empty">Nessun cliente con finanziamenti a rate aperti</div>')+'</div>'+
@@ -901,7 +921,7 @@
       wireRighe();
       return;
     }
-    var list = base.sort(compareClienti);
+    var list = base.sort(compareConPin);
     if(!list.length){ el.innerHTML='<div class="empty-state">'+(state.clienti.length===0?'Nessun sospeso ancora registrato. Aggiungi il primo cliente.':'Nessun cliente corrisponde alla ricerca.')+'</div>'; return; }
     el.innerHTML = list.map(renderRigaCliente).join('');
     wireRighe();
@@ -1114,7 +1134,7 @@
       var tipo=document.getElementById('solTipo').value, esito=document.getElementById('solEsito').value;
       var nota=document.getElementById('solNota').value.trim();
       var ins = await sb.from('solleciti').insert({ cliente_id:cliente.id, data:data, tipo:tipo, esito:esito, nota:nota }).select().single();
-      if(!ins.error){ state.solleciti.unshift(mapSollecito(ins.data)); logMov('sollecito', cliente, 'Sollecito '+tipo+(esito?' ('+esito+')':'')+(nota?': '+nota:''), null, null); renderSollecitiPanel(cliente); }
+      if(!ins.error){ state.solleciti.unshift(mapSollecito(ins.data)); await togliPin(cliente); logMov('sollecito', cliente, 'Sollecito '+tipo+(esito?' ('+esito+')':'')+(nota?': '+nota:''), null, null); renderSollecitiPanel(cliente); }
     };
     document.querySelectorAll('[data-rm-sollecito]').forEach(function(b){
       b.onclick=async function(){
@@ -1456,7 +1476,7 @@
 
 
   // ---------- assegni ----------
-  function nuovoDraftAssegno(){ return { id:null, subito:false, clienteId:'', nome:'', importo:'', data:todayISO(), numero:'', banca:'', sospesoId:'', nota:'' }; }
+  function nuovoDraftAssegno(){ return { id:null, telefono:'', aggiornaCliente:true, subito:false, clienteId:'', nome:'', importo:'', data:todayISO(), numero:'', banca:'', sospesoId:'', nota:'' }; }
   function renderAssegni(){
     var f=state.assegnoForm;
     var daVersare = state.assegni.filter(function(a){return a.stato==='da_versare';}).sort(function(a,b){var x=a.data||'', y=b.data||''; return x<y?-1:(x>y?1:0);});
@@ -1470,6 +1490,8 @@
         '<div class="field-row"><div class="field"><label class="field-label">Cliente</label><select id="asCliente"><option value="">\u2014 altro (scrivo il nome) \u2014</option>'+
           clientiOrd.map(function(c){return '<option value="'+c.id+'" '+(f.clienteId===c.id?'selected':'')+'>'+escapeHtml(nomeCompleto(c))+'</option>';}).join('')+'</select></div>'+
         (f.clienteId?'':'<div class="field"><label class="field-label">Nome di chi ha firmato</label><input type="text" id="asNome" value="'+escapeHtml(f.nome)+'"></div>')+'</div>'+
+        '<div class="field-row"><div class="field"><label class="field-label">\ud83d\udcde Telefono</label><input type="tel" id="asTel" value="'+escapeHtml(f.telefono||'')+'" placeholder="per poterlo richiamare"></div>'+
+          ((f.clienteId && clienteDi(f.clienteId) && !clienteDi(f.clienteId).telefono)?'<div class="field"><label style="display:flex; gap:8px; align-items:center; margin-top:26px; font-size:14px;"><input type="checkbox" id="asTelCli" '+(f.aggiornaCliente!==false?'checked':'')+'> Salva il numero anche nella scheda di '+escapeHtml(nomeCompleto(clienteDi(f.clienteId)))+'</label></div>':'')+'</div>'+
         '<div class="field-row"><div class="field"><label class="field-label">Importo</label><input type="number" min="0" step="0.01" id="asImporto" value="'+escapeHtml(f.importo)+'"></div>'+
         '<div class="field"><label class="field-label">Data da cui si pu\u00f2 versare</label>'+(f.subito?'<div class="meta-line" style="padding:10px 0;">Nessuna data: si pu\u00f2 versare gi\u00e0 da subito.</div>':'<input type="date" id="asData" value="'+escapeHtml(f.data)+'">')+'<label style="display:flex; gap:8px; align-items:center; margin-top:8px; font-size:14px;"><input type="checkbox" id="asSubito" '+(f.subito?'checked':'')+'> \u2705 Versabile subito (senza data)</label></div></div>'+
         '<div class="field-row"><div class="field"><label class="field-label">N. assegno (facoltativo)</label><input type="text" id="asNumero" value="'+escapeHtml(f.numero)+'"></div>'+
@@ -1485,17 +1507,55 @@
       var cls = st?(st.livello==='late'?'due-badge-late':(st.livello==='mid'?'due-badge-mid':'due-badge-ok')):'';
       var sp = a.sospesoId?state.sospesi.find(function(x){return x.id===a.sospesoId;}):null;
       return '<div class="ass-row">'+
-        '<div class="ass-date"><div class="mono ass-day">'+(a.data?fmtDate(a.data):'subito')+'</div>'+(st?'<span class="due-badge '+cls+'">'+st.testo+'</span>':'<span class="meta-line">versato il '+fmtDate(a.dataVersato)+'</span>')+'</div>'+
+        '<div class="ass-date"><div class="mono ass-day">'+(a.data?fmtDate(a.data):'subito')+'</div>'+(st?'<span class="due-badge '+cls+'">'+st.testo+'</span>':'<span class="meta-line">versato il '+fmtDate(a.dataVersato)+'</span>')+(a.insolutoData&&a.stato==='versato'?'<div class="meta-line" style="color:var(--green);">\u2713 era insoluto, regolarizzato</div>':'')+'</div>'+
         '<div class="ass-main"><strong>'+(a.clienteId?'<span class="link-mini" data-ass-cliente="'+a.clienteId+'">'+escapeHtml(nomeAssegno(a))+'</span>':escapeHtml(nomeAssegno(a)))+'</strong>'+
-          '<div class="meta-line">'+[a.numero?'n. '+escapeHtml(a.numero):'', a.banca?escapeHtml(a.banca):'', sp?'per: '+escapeHtml(sp.descrizione||'sospeso'):'', a.nota?escapeHtml(a.nota):''].filter(Boolean).join(' \u00b7 ')+'</div>'+
+          '<div class="meta-line">'+[telAssegnoHtml(a), a.numero?'n. '+escapeHtml(a.numero):'', a.banca?escapeHtml(a.banca):'', sp?'per: '+escapeHtml(sp.descrizione||'sospeso'):'', a.nota?escapeHtml(a.nota):''].filter(Boolean).join(' \u00b7 ')+'</div>'+
           (a.creatoDa?'<div class="meta-line">Registrato da: '+escapeHtml(a.creatoDa)+'</div>':'')+'</div>'+
         '<div class="mono ass-amt">'+fmtEUR(a.importo)+'</div>'+
         '<div class="ass-actions">'+(versato?
-          '<button class="btn secondary small" data-ass-annulla="'+a.id+'">Annulla versamento</button>':
+          '<button class="btn secondary small" data-ass-annulla="'+a.id+'">Annulla versamento</button><button class="btn secondary small" data-ass-insoluto="'+a.id+'" title="L\'assegno \u00e8 tornato indietro">\u26a0 Insoluto</button>':
           '<button class="btn small" data-ass-versato="'+a.id+'">\u2713 Versato</button><button class="btn secondary small" data-ass-edit="'+a.id+'">Modifica</button>')+
           '<button class="btn danger small" data-ass-del="'+a.id+'">Elimina</button></div></div>';
     }
-    root.innerHTML = topbarHtml()+sezioniHtml('assegni')+(isAdmin()?pannelloVisibilitaAssegni():'')+
+    var insoluti = state.assegni.filter(function(a){return a.stato==='insoluto';}).sort(function(a,b){
+      var da=(!a.ricontatto||a.ricontatto<=todayISO())?0:1, db=(!b.ricontatto||b.ricontatto<=todayISO())?0:1;
+      return da-db || ((a.insolutoData||'')<(b.insolutoData||'')?-1:1); });
+    var ui=state.assUi||null;
+    function rigaInsoluto(a){
+      var daRic=(!a.ricontatto||a.ricontatto<=todayISO());
+      var gg=a.insolutoData?giorniDa(a.insolutoData):0;
+      var ultima=(a.storia||[]).length?a.storia[a.storia.length-1]:null;
+      var pannello='';
+      if(ui && ui.id===a.id && ui.tipo==='chiamata'){
+        pannello='<div class="ins-panel"><div class="field-row"><div class="field"><label class="field-label">Com\u2019\u00e8 andata</label><select id="ciEsito"><option>Ha risposto</option><option>Non ha risposto</option><option>Promette di pagare</option><option>Numero errato / irraggiungibile</option></select></div>'+
+          '<div class="field"><label class="field-label">Da richiamare il (facoltativo)</label><input type="date" id="ciRic"></div></div>'+
+          '<div class="field"><label class="field-label">Nota</label><input type="text" id="ciNota" placeholder="cosa ha detto"></div>'+
+          '<div class="panel-actions"><button class="btn secondary small" data-ins-x="1">Annulla</button><button class="btn small" data-ins-salva-chiamata="'+a.id+'">Salva chiamata</button></div></div>';
+      }
+      return '<div class="ass-row ins-row'+(daRic?' ins-ric':'')+'">'+
+        '<div class="ass-date"><div class="mono ass-day">'+fmtDate(a.insolutoData)+'</div><span class="due-badge due-badge-late">insoluto da '+gg+' gg</span></div>'+
+        '<div class="ass-main"><strong>'+(a.clienteId?'<span class="link-mini" data-ass-cliente="'+a.clienteId+'">'+escapeHtml(nomeAssegno(a))+'</span>':escapeHtml(nomeAssegno(a)))+'</strong>'+
+          '<div class="meta-line">'+[telAssegnoHtml(a)||'<span style="color:var(--red);">nessun telefono</span>', a.numero?'n. '+escapeHtml(a.numero):'', a.banca?escapeHtml(a.banca):'', a.motivoInsoluto?'motivo: '+escapeHtml(a.motivoInsoluto):'', a.nota?escapeHtml(a.nota):''].filter(Boolean).join(' \u00b7 ')+'</div>'+
+          '<div class="meta-line">'+(daRic?'<span class="due-badge due-badge-late">\ud83d\udcde da richiamare'+(a.ricontatto?' dal '+fmtDate(a.ricontatto):'')+'</span>':'<span class="due-badge due-badge-ok">richiamo il '+fmtDate(a.ricontatto)+'</span>')+
+            (ultima?' \u00b7 ultima chiamata '+fmtDate(ultima.data)+': '+escapeHtml(ultima.esito)+(ultima.nota?' \u2014 '+escapeHtml(ultima.nota):''):' \u00b7 mai chiamato')+'</div>'+
+          ((a.storia||[]).length>1?'<details class="meta-line"><summary>storico chiamate ('+a.storia.length+')</summary>'+a.storia.slice().reverse().map(function(h){return '<div>'+fmtDate(h.data)+' \u00b7 '+escapeHtml(h.esito)+(h.nota?' \u2014 '+escapeHtml(h.nota):'')+(h.da?' ('+escapeHtml(h.da)+')':'')+'</div>';}).join('')+'</details>':'')+
+          pannello+'</div>'+
+        '<div class="mono ass-amt">'+fmtEUR(a.importo)+'</div>'+
+        '<div class="ass-actions"><button class="btn small" data-ins-chiama="'+a.id+'">\ud83d\udcde Registra chiamata</button><button class="btn secondary small" data-ins-reg="'+a.id+'">\u2713 Regolarizzato</button><button class="btn danger small" data-ass-del="'+a.id+'">Elimina</button></div></div>';
+    }
+    var insHtml = insoluti.length ? '<div class="panel ass-insoluti" style="margin-bottom:16px;"><h2>\u26a0 Assegni insoluti</h2>'+
+      '<div class="meta-line" style="margin:6px 0 12px;">'+insoluti.length+' da seguire \u00b7 totale scoperto <strong class="mono">'+fmtEUR(insoluti.reduce(function(x,a){return x+a.importo;},0))+'</strong> \u00b7 quelli da richiamare stanno in alto</div>'+
+      insoluti.map(rigaInsoluto).join('')+'</div>' : '';
+    var insForm='';
+    if(ui && ui.tipo==='insoluto'){
+      var ai=state.assegni.find(function(x){return x.id===ui.id;});
+      if(ai) insForm='<div class="panel ass-insoluti" style="margin-bottom:16px;"><h2>\u26a0 Segna come insoluto: '+escapeHtml(nomeAssegno(ai))+' \u00b7 '+fmtEUR(ai.importo)+'</h2>'+
+        '<div class="field-row"><div class="field"><label class="field-label">Motivo</label><select id="iuMotivo"><option>Fondi insufficienti</option><option>Assegno senza copertura</option><option>Firma non conforme</option><option>Assegno irregolare o scaduto</option><option>Altro / non so</option></select></div>'+
+        '<div class="field"><label class="field-label">Data in cui \u00e8 tornato indietro</label><input type="date" id="iuData" value="'+todayISO()+'"></div></div>'+
+        '<div class="field"><label class="field-label">Da richiamare il (facoltativo, se vuoto subito)</label><input type="date" id="iuRic"></div>'+
+        '<div class="panel-actions"><button class="btn secondary" data-ins-x="1">Annulla</button><button class="btn" data-ins-salva-insoluto="'+ai.id+'">Segna insoluto</button></div></div>';
+    }
+    root.innerHTML = topbarHtml()+sezioniHtml('assegni')+(isAdmin()?pannelloVisibilitaAssegni():'')+insForm+insHtml+
       '<div class="panel ass-lista"><div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;"><h2 style="margin:0;">\ud83e\uddfe Assegni da versare</h2>'+
         '<button class="btn" id="asNuovo">+ Nuovo assegno</button></div>'+
         '<div class="meta-line" style="margin:6px 0 12px;">'+daVersare.length+' assegni \u00b7 totale da incassare <strong class="mono">'+fmtEUR(tot)+'</strong></div>'+
@@ -1507,6 +1567,53 @@
       '</div>';
     wireTopbarSettings();
     wireSezioni(); wireVisibilitaAssegni(renderAssegni);
+    function chiudiUi(){ state.assUi=null; renderAssegni(); }
+    document.querySelectorAll('[data-ins-x]').forEach(function(b){ b.onclick=chiudiUi; });
+    document.querySelectorAll('[data-ass-insoluto]').forEach(function(b){ b.onclick=function(){ state.assUi={tipo:'insoluto', id:b.getAttribute('data-ass-insoluto')}; renderAssegni(); window.scrollTo(0,0); }; });
+    document.querySelectorAll('[data-ins-chiama]').forEach(function(b){ b.onclick=function(){ state.assUi={tipo:'chiamata', id:b.getAttribute('data-ins-chiama')}; renderAssegni(); }; });
+    document.querySelectorAll('[data-ins-salva-insoluto]').forEach(function(b){ b.onclick=async function(){
+      var a=state.assegni.find(function(x){return x.id===b.getAttribute('data-ins-salva-insoluto');}); if(!a) return;
+      var motivo=document.getElementById('iuMotivo').value, d=document.getElementById('iuData').value||todayISO(), ric=document.getElementById('iuRic').value||null;
+      var r=await sb.from('assegni').update({stato:'insoluto', insoluto_data:d, insoluto_motivo:motivo, ricontatto:ric, insoluto_storia:[]}).eq('id',a.id);
+      if(r.error){ alert('Non sono riuscito a salvarlo: '+r.error.message+'\n\nHai eseguito lo SQL aggiornato su Supabase?'); return; }
+      a.stato='insoluto'; a.insolutoData=d; a.motivoInsoluto=motivo; a.ricontatto=ric; a.storia=[];
+      logMov('assegno_insoluto', a.clienteId, 'Assegno di '+nomeAssegno(a)+' insoluto ('+motivo+')', a.importo, null);
+      var sp=a.sospesoId?state.sospesi.find(function(x){return x.id===a.sospesoId;}):null;
+      var pag=sp?sp.pagamenti.filter(function(p){return p.metodo==='assegno' && Math.abs(p.importo-a.importo)<0.01 || (p.metodo==='assegno' && p.importo<=a.importo);}).sort(function(x,y){return Math.abs(giorniDa(x.data)-giorniDa(a.dataVersato||d))-Math.abs(giorniDa(y.data)-giorniDa(a.dataVersato||d));})[0]:null;
+      if(pag && confirm('Il pagamento di '+fmtEUR(pag.importo)+' registrato con questo assegno sul sospeso "'+(sp.descrizione||'sospeso')+'" non \u00e8 pi\u00f9 valido.\n\nVuoi toglierlo, cos\u00ec il sospeso torna aperto?')){
+        await logMov('pagamento_eliminato', sp.clienteId, 'Pagamento con assegno tolto (assegno insoluto) su: '+(sp.descrizione||'sospeso'), pag.importo, {row:{id:pag.id, sospeso_id:sp.id, importo:pag.importo, data:pag.data, metodo:pag.metodo}});
+        var dl=await sb.from('pagamenti').delete().eq('id',pag.id);
+        if(!dl.error) sp.pagamenti=sp.pagamenti.filter(function(p){return p.id!==pag.id;});
+      }
+      state.assUi=null; renderAssegni();
+    }; });
+    document.querySelectorAll('[data-ins-salva-chiamata]').forEach(function(b){ b.onclick=async function(){
+      var a=state.assegni.find(function(x){return x.id===b.getAttribute('data-ins-salva-chiamata');}); if(!a) return;
+      var esito=document.getElementById('ciEsito').value, nota=document.getElementById('ciNota').value.trim(), ric=document.getElementById('ciRic').value||null;
+      if(!ric && esito!=='Promette di pagare'){ var dd=new Date(); dd.setDate(dd.getDate()+3); ric=dd.getFullYear()+'-'+('0'+(dd.getMonth()+1)).slice(-2)+'-'+('0'+dd.getDate()).slice(-2); }
+      var st=(a.storia||[]).concat([{data:todayISO(), esito:esito, nota:nota, da:currentName()}]);
+      var r=await sb.from('assegni').update({insoluto_storia:st, ricontatto:ric}).eq('id',a.id); if(r.error) return;
+      a.storia=st; a.ricontatto=ric;
+      logMov('assegno_chiamata', a.clienteId, 'Insoluto '+nomeAssegno(a)+': '+esito+(nota?' \u2014 '+nota:''), a.importo, null);
+      state.assUi=null; renderAssegni();
+    }; });
+    document.querySelectorAll('[data-ins-reg]').forEach(function(b){ b.onclick=async function(){
+      var a=state.assegni.find(function(x){return x.id===b.getAttribute('data-ins-reg');}); if(!a) return;
+      if(!confirm('Segnare come regolarizzato l\'assegno di '+nomeAssegno(a)+' da '+fmtEUR(a.importo)+'? (ha pagato o ha dato un altro assegno)')) return;
+      var st=(a.storia||[]).concat([{data:todayISO(), esito:'Regolarizzato', nota:'', da:currentName()}]);
+      var r=await sb.from('assegni').update({stato:'versato', data_versato:todayISO(), insoluto_esito:'regolarizzato', insoluto_storia:st, ricontatto:null}).eq('id',a.id); if(r.error) return;
+      a.stato='versato'; a.dataVersato=todayISO(); a.esitoFinale='regolarizzato'; a.storia=st; a.ricontatto=null;
+      logMov('assegno_regolarizzato', a.clienteId, 'Insoluto regolarizzato: '+nomeAssegno(a), a.importo, null);
+      var sp=a.sospesoId?state.sospesi.find(function(x){return x.id===a.sospesoId;}):null;
+      if(sp && saldoSospeso(sp)>0){
+        var imp=Math.min(a.importo, saldoSospeso(sp));
+        if(confirm('Registrare il pagamento di '+fmtEUR(imp)+' sul sospeso "'+(sp.descrizione||'sospeso')+'"?')){
+          var ins=await sb.from('pagamenti').insert({ sospeso_id:sp.id, importo:imp, data:todayISO(), metodo:'altro' }).select().single();
+          if(!ins.error){ sp.pagamenti.push(mapPagamento(ins.data)); logMov('pagamento', sp.clienteId, 'Pagamento (insoluto regolarizzato) su: '+(sp.descrizione||'sospeso'), imp, null); }
+        }
+      }
+      renderAssegni();
+    }; });
     document.getElementById('asNuovo').onclick=function(){ state.assegnoForm=nuovoDraftAssegno(); state.authError=''; renderAssegni(); };
     document.getElementById('asToggleVersati').onclick=function(){ state.assegniShowVersati=!state.assegniShowVersati; renderAssegni(); };
     document.querySelectorAll('[data-ass-cliente]').forEach(function(sp){ sp.onclick=function(){ state.selectedClienteId=sp.getAttribute('data-ass-cliente'); state.view='cliente'; render(); }; });
@@ -1514,11 +1621,12 @@
       var rd=function(){
         var g=function(id){ var e=document.getElementById(id); return e?e.value:null; };
         if(g('asNome')!==null) f.nome=g('asNome'); if(g('asImporto')!==null) f.importo=g('asImporto'); if(g('asData')!==null) f.data=g('asData');
+        var ct=document.getElementById('asTelCli'); if(ct) f.aggiornaCliente=ct.checked; if(g('asTel')!==null) f.telefono=g('asTel');
         if(g('asNumero')!==null) f.numero=g('asNumero'); if(g('asBanca')!==null) f.banca=g('asBanca'); if(g('asNota')!==null) f.nota=g('asNota');
         if(g('asSospeso')!==null) f.sospesoId=g('asSospeso');
       };
       var cs=document.getElementById('asSubito'); if(cs) cs.onchange=function(){ rd(); f.subito=cs.checked; if(!f.subito && !f.data) f.data=todayISO(); renderAssegni(); };
-      document.getElementById('asCliente').onchange=function(){ rd(); f.clienteId=this.value; f.sospesoId=''; renderAssegni(); };
+      document.getElementById('asCliente').onchange=function(){ var pc=f.clienteId?clienteDi(f.clienteId):null; rd(); f.clienteId=this.value; f.sospesoId=''; var nc=f.clienteId?clienteDi(f.clienteId):null; if(!(f.telefono||'').trim() || (pc && f.telefono===pc.telefono)) f.telefono=nc?(nc.telefono||''):''; renderAssegni(); };
       document.getElementById('asAnnulla').onclick=function(){ state.assegnoForm=null; state.authError=''; renderAssegni(); };
       document.getElementById('asSalva').onclick=async function(){
         rd(); state.authError='';
@@ -1526,8 +1634,9 @@
         if(!imp||imp<=0){ state.authError='Inserisci l\'importo dell\'assegno.'; return renderAssegni(); }
         if(!f.data && !f.subito){ state.authError='Inserisci la data da cui si pu\u00f2 versare, oppure spunta "Versabile subito".'; return renderAssegni(); }
         if(!f.clienteId && !(f.nome||'').trim()){ state.authError='Scegli un cliente o scrivi il nome di chi ha firmato.'; return renderAssegni(); }
-        var row={ cliente_id:f.clienteId||null, cliente_nome:f.clienteId?'':(f.nome||'').trim(), importo:imp, data_versamento:(f.subito?null:f.data), numero:(f.numero||'').trim(), banca:(f.banca||'').trim(), sospeso_id:f.sospesoId||null, nota:(f.nota||'').trim() };
+        var row={ cliente_id:f.clienteId||null, cliente_nome:f.clienteId?'':(f.nome||'').trim(), importo:imp, data_versamento:(f.subito?null:f.data), numero:(f.numero||'').trim(), banca:(f.banca||'').trim(), sospeso_id:f.sospesoId||null, nota:(f.nota||'').trim(), telefono:(f.telefono||'').trim() };
         var nome = f.clienteId?nomeCompleto(clienteDi(f.clienteId)):row.cliente_nome;
+        if(f.clienteId && row.telefono && f.aggiornaCliente!==false){ var cc=clienteDi(f.clienteId); if(cc && !cc.telefono){ var ru=await sb.from('clienti').update({telefono:row.telefono}).eq('id',cc.id); if(!ru.error){ cc.telefono=row.telefono; logMov('cliente_modificato', cc, 'Telefono aggiunto dalla scheda assegno', null, null); } } }
         if(f.id){
           var r=await sb.from('assegni').update(row).eq('id',f.id);
           if(r.error){ state.authError='Errore: '+r.error.message; return renderAssegni(); }
@@ -1546,7 +1655,7 @@
     }
     document.querySelectorAll('[data-ass-edit]').forEach(function(b){ b.onclick=function(){
       var a=state.assegni.find(function(x){return x.id===b.getAttribute('data-ass-edit');});
-      state.assegnoForm={ id:a.id, clienteId:a.clienteId||'', nome:a.nome, importo:String(a.importo), data:a.data||todayISO(), subito:!a.data, numero:a.numero, banca:a.banca, sospesoId:a.sospesoId||'', nota:a.nota };
+      state.assegnoForm={ id:a.id, clienteId:a.clienteId||'', nome:a.nome, importo:String(a.importo), data:a.data||todayISO(), subito:!a.data, telefono:a.telefono||'', aggiornaCliente:true, numero:a.numero, banca:a.banca, sospesoId:a.sospesoId||'', nota:a.nota };
       state.authError=''; renderAssegni(); window.scrollTo(0,document.body.scrollHeight);
     }; });
     document.querySelectorAll('[data-ass-versato]').forEach(function(b){ b.onclick=async function(){
@@ -1949,7 +2058,7 @@ function modForm(x){ var e=esc, fin=x.tipo==='finanziamento';
 
 
   // ---------- pagina movimenti ----------
-  var MOV_LABEL = { cliente_creato:'Cliente creato', cliente_modificato:'Cliente modificato', cliente_eliminato:'Cliente eliminato', sospeso_creato:'Sospeso creato', sospeso_modificato:'Sospeso modificato', sospeso_eliminato:'Sospeso eliminato', pagamento:'Pagamento', pagamento_modificato:'Pagamento modificato', pagamento_eliminato:'Pagamento eliminato', sollecito:'Sollecito', sollecito_eliminato:'Sollecito eliminato', ripristino:'Ripristino', data_concordata:'Data concordata', data_concordata_rimossa:'Data concordata rimossa', assegno_creato:'Assegno registrato', assegno_modificato:'Assegno modificato', assegno_versato:'Assegno versato', assegno_eliminato:'Assegno eliminato', verifica_creata:'Da verificare: nuova voce', verifica_chiamata:'Da verificare: chiamata', verifica_passata:'Da verificare: passata ai Sospesi', verifica_stralciata:'Da verificare: stralciata', verifica_modificata:'Da verificare: modifica', verifica_eliminata:'Da verificare: eliminata', verifica_annullata:'Da verificare: annullata' };
+  var MOV_LABEL = { cliente_creato:'Cliente creato', cliente_modificato:'Cliente modificato', cliente_eliminato:'Cliente eliminato', sospeso_creato:'Sospeso creato', sospeso_modificato:'Sospeso modificato', sospeso_eliminato:'Sospeso eliminato', pagamento:'Pagamento', pagamento_modificato:'Pagamento modificato', pagamento_eliminato:'Pagamento eliminato', sollecito:'Sollecito', sollecito_eliminato:'Sollecito eliminato', ripristino:'Ripristino', data_concordata:'Data concordata', data_concordata_rimossa:'Data concordata rimossa', assegno_creato:'Assegno registrato', assegno_modificato:'Assegno modificato', assegno_versato:'Assegno versato', assegno_eliminato:'Assegno eliminato', verifica_creata:'Da verificare: nuova voce', verifica_chiamata:'Da verificare: chiamata', verifica_passata:'Da verificare: passata ai Sospesi', verifica_stralciata:'Da verificare: stralciata', verifica_modificata:'Da verificare: modifica', verifica_eliminata:'Da verificare: eliminata', verifica_annullata:'Da verificare: annullata', assegno_insoluto:'Assegno insoluto', assegno_chiamata:'Insoluto: chiamata', assegno_regolarizzato:'Insoluto regolarizzato' };
   var movState = { data:'', rows:[], msg:'' };
   function localISO(d){ var m=d.getMonth()+1, g=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(g<10?'0':'')+g; }
   function spostaGiorno(iso,delta){ var p=iso.split('-'); var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2])+delta); return localISO(d); }
